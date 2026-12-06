@@ -1,25 +1,14 @@
 {
-  "id": "./employee.html",
   "name": "SAHU KIRANA Employee",
-  "short_name": "SAHU Staff",
-  "description": "SAHU KIRANA order picking app",
+  "short_name": "SAHU Employee",
   "start_url": "./employee.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f7f3",
   "theme_color": "#087b39",
+  "description": "SAHU KIRANA employee order picking app",
   "icons": [
-    {
-      "src": "./employee-icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./employee-icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    {"src":"employee-icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"employee-icons/icon-512.png","sizes":"512x512","type":"image/png"}
   ]
 }
