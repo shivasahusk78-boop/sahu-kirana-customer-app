@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16833b"><title>SAHU KIRANA STORE – Online Grocery</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--green:#16833b;--dark:#075c2a;--yellow:#ffd84d;--cream:#fffdf3;--muted:#68736b;--line:#e8eee8;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f2;color:#18251b;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:92px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.head{position:sticky;top:0;z-index:10;background:var(--green);color:white;padding:12px 14px 14px;box-shadow:0 2px 8px #0002}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.badge{background:var(--yellow);color:#26351f;border-radius:20px;padding:7px 12px;font-weight:850;font-size:14px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.delivery small{display:block;font-size:11px;letter-spacing:.7px;opacity:.9}.delivery strong{font-size:23px;line-height:1.1}.area{font-size:12px;margin:7px 0 10px;opacity:.95}.search{width:100%;padding:12px 14px;border-radius:12px;border:0;outline:0;background:white;color:#17251a}.closed{display:none;background:#b71c1c;color:white;text-align:center;padding:11px;font-weight:800}.cats{position:sticky;top:140px;z-index:9;display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;box-shadow:0 2px 5px #0000000c;scrollbar-width:none}.cats button{white-space:nowrap;background:#edf5eb;color:#31533a;border-radius:22px;padding:9px 14px;font-weight:700}.cats button.active{background:var(--green);color:white}.wrap{max-width:900px;margin:auto;padding:12px}.sectiontitle{font-weight:850;margin:7px 2px 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:7px;min-width:0;box-shadow:0 2px 5px #00000008}.tile{height:91px;border-radius:10px;display:grid;place-items:center;font-size:42px;position:relative;overflow:hidden}.tile img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:5px;left:5px;background:#fffde8;color:#315c37;font-size:9px;font-weight:800;border-radius:10px;padding:3px 5px}.pname{font-size:12px;font-weight:800;line-height:1.25;margin:7px 0 2px;min-height:30px}.unit{font-size:10px;color:var(--muted)}.price{font-size:14px;font-weight:900;margin-top:5px}.mrp{font-size:10px;color:#8a938c;text-decoration:line-through;margin-left:4px}.actions{margin-top:6px;display:flex;justify-content:flex-end}.add{background:#e8f5e9;color:var(--green);border:1px solid #9dcea8;border-radius:8px;padding:6px 12px;font-weight:900;min-width:55px}.qty{display:flex;align-items:center;gap:10px;background:#e7f5e9;color:var(--green);border-radius:8px;padding:4px 6px;font-weight:900}.qty button{background:var(--green);color:white;border-radius:6px;width:25px;height:25px;font-weight:900}.out{opacity:.48;filter:grayscale(1)}.outlabel{background:#777;color:white;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800}.empty{text-align:center;color:var(--muted);padding:30px 10px;background:white;border-radius:12px}.cartbar{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--green);color:white;padding:11px 14px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;box-shadow:0 -3px 14px #0002}.cartbar small{display:block;font-size:11px;opacity:.9}.cartbar strong{font-size:17px}.cartbar button{background:var(--yellow);color:#26351f;border-radius:10px;padding:11px 17px;font-weight:900}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:#fff;width:100%;max-width:650px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:17px 15px 25px}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:#edf1ed;border-radius:50%;width:34px;height:34px;font-size:20px}.cartline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.bill{background:#f4f8f2;border-radius:12px;padding:12px;margin:13px 0;font-size:13px}.billrow{display:flex;justify-content:space-between;margin:5px 0}.grand{font-size:18px;font-weight:900;border-top:1px dashed #b8c7b9;padding-top:9px;margin-top:8px}.hint{color:#a35b00;font-size:12px;font-weight:700;margin-top:7px}.formgrid{display:grid;gap:9px}.formgrid input,.formgrid textarea,.formgrid select{width:100%;border:1px solid #dce5dc;border-radius:10px;padding:12px;background:white}.formgrid label{font-size:12px;font-weight:750}.locbtn{background:#eaf5eb;color:var(--green);border:1px solid #b8d9be;border-radius:9px;padding:10px;font-weight:800}.send{width:100%;background:#16833b;color:white;border-radius:11px;padding:14px;font-weight:900;margin-top:12px}.send:disabled{opacity:.45;cursor:not-allowed}.subtle{font-size:11px;color:var(--muted)}.owner{display:none;position:fixed;inset:0;background:#f5f8f2;z-index:40;overflow:auto;padding:14px}.owner.show{display:block}.ownerbox{max-width:850px;margin:auto}.ownerhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:#f5f8f2;padding:10px 0;z-index:2}.panel{background:white;border:1px solid var(--line);padding:13px;border-radius:12px;margin:12px 0}.panel h3{margin:0 0 10px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fields input,.fields textarea,.fields select{width:100%;padding:9px;border:1px solid #dce5dc;border-radius:8px;min-width:0}.fields .wide{grid-column:1/-1}.owneritem{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:8px 0;align-items:center}.owneritem input,.owneritem select{min-width:0;width:100%;padding:8px;border:1px solid #ddd;border-radius:7px}.btn{padding:10px 13px;border-radius:9px;background:#e8f5e9;color:#12652f;font-weight:800;margin:4px 3px 4px 0}.btn.primary{background:var(--green);color:white}.btn.yellow{background:var(--yellow);color:#25351e}.btn.danger{background:#ffebee;color:#b71c1c}.poster{display:none}.posterpage{width:148mm;height:210mm;padding:14mm;text-align:center;background:#fff;color:#183b20;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-around}.posterpage h1{font-size:32pt;margin:0}.posterpage h2{font-size:22pt;margin:0}.posterpage p{font-size:16pt;margin:0}.posterpage img{width:88mm;height:88mm}.posterpage .qrbox{width:92mm;height:92mm;border:2px solid #16833b;padding:2mm;display:grid;place-items:center}.posterpage canvas{width:100%!important;height:100%!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{height:125px}.pname{font-size:14px}.wrap{padding:18px}.cats{top:140px}}
+@media print{body>*{display:none!important}#printPoster{display:block!important;position:absolute;inset:0}.posterpage{display:flex!important;page-break-after:always}}
+
+#authGate{position:fixed;inset:0;z-index:1000;background:linear-gradient(150deg,#075c2a,#16833b);display:flex;align-items:center;justify-content:center;padding:22px}#authCard{background:#fff;width:100%;max-width:420px;border-radius:22px;padding:24px;box-shadow:0 18px 50px #0003}#authCard h1{margin:0 0 5px;color:#075c2a;font-size:25px}#authCard p{color:#68736b;font-size:13px;line-height:1.5}#authCard input{width:100%;padding:14px;border:1px solid #dce5dc;border-radius:11px;margin:7px 0 12px;font-size:17px}#authCard button{width:100%;background:#16833b;color:#fff;border-radius:11px;padding:14px;font-weight:900;margin-top:6px}#authMsg{font-size:12px;color:#a35b00;min-height:20px;margin-top:8px}#otpArea{display:none}#logoutBtn{background:#e8f5e9;color:#12652f;border-radius:18px;padding:7px 10px;font-size:12px;font-weight:800}
+
+/* Quick-commerce inspired mobile layout (original SAHU branding) */
+body{background:#f4f7f4}
+.head{padding:12px 14px 15px;background:linear-gradient(135deg,#087b39,#159447)}
+.locationRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 11px}.area{margin:0;min-width:0;flex:1}.headIcon{background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:50%;width:38px;height:38px;font-size:19px}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:19;background:#fff;border-top:1px solid #e8eee8;display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));}.bottomnav button{background:none;color:#58645b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 7px}.bottomnav b{font-size:20px}.bottomnav .selected{color:#087b39;font-weight:900}.cartbar{bottom:62px;border-radius:14px;left:12px;right:12px}.profilePage{display:none;position:fixed;inset:0;z-index:50;overflow:auto;background:#f3f5fb;padding:18px 14px 90px}.profilePage.show{display:block}.profileHero{background:linear-gradient(#ffe27b,#f3f5fb);margin:-18px -14px 16px;padding:60px 18px 22px;text-align:center}.avatar{width:86px;height:86px;border-radius:50%;background:white;margin:auto;display:grid;place-items:center;font-size:44px}.profileCard{background:white;border-radius:16px;padding:16px;margin:12px 0}.profileAction{width:100%;background:white;border-radius:13px;padding:17px;text-align:left;margin:6px 0;color:#28332b;font-weight:700;border:1px solid #edf0ed}.addressCard{background:white;border-radius:14px;padding:14px;margin:12px 0;border:1px solid #edf0ed}.addressSheet{background:#f3f5fb}.addressSearch{width:100%;padding:15px;border:0;border-radius:14px;margin:10px 0 16px}
+#mapPickModal{display:none;position:fixed;inset:0;z-index:80;background:#fff;flex-direction:column}#mapPickModal.show{display:flex}#mapPickHeader{padding:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0002;z-index:2}#pickMap{flex:1;min-height:260px;z-index:1}.mapPin{position:absolute;z-index:500;left:50%;top:50%;transform:translate(-50%,-100%);font-size:38px;filter:drop-shadow(0 2px 2px #555);pointer-events:none}.mapFooter{padding:14px;background:#fff;box-shadow:0 -2px 8px #0002;z-index:2}.mapFooter button{width:100%;padding:14px;border-radius:12px;background:#087b39;color:white;font-weight:900}
+.top{align-items:flex-start}
+.headtools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.lang{border:1px solid #ffffff80;background:#ffffff18;color:#fff;border-radius:9px;padding:7px 8px;font-size:12px;font-weight:750;max-width:112px}
+.lang option{color:#183b20}
+.badge{max-width:48%;border-radius:9px}
+.area{margin:8px 0 11px;font-weight:600}
+.search{border-radius:12px;box-shadow:0 2px 7px #003b191c;padding:14px}
+.promo{margin:12px 12px 5px;border-radius:15px;padding:15px 16px;background:linear-gradient(110deg,#e6f6e9,#fff6d9);color:#174b2a;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.promo strong{font-size:18px;line-height:1.2;display:block}
+.promo span{font-size:12px;display:block;margin-top:5px;color:#536b58}
+.promoIcon{font-size:38px}
+.cats{top:0;padding:10px 12px;gap:9px}
+.cats button{border:1px solid #e4ece4;padding:9px 14px;background:#f4f8f3}
+.wrap{padding:12px}
+.sectiontitle{font-size:18px;margin:7px 2px 12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{padding:9px;border-radius:15px;box-shadow:0 2px 9px #143c1b0c}
+.tile{height:126px;background:#f7faf5!important}
+.pname{font-size:13px;min-height:32px}
+.unit{font-size:11px}
+.price{font-size:16px}
+.add{min-width:76px;background:#fff;border:1px solid #16833b;padding:7px 13px}
+.qty{padding:4px 7px}
+.cartbar{background:#087b39;border-radius:14px 14px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.cartbar button{border-radius:9px}
+#logoutBtn{white-space:nowrap}
+#printPoster{display:none}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{height:145px}}
+@media(max-width:360px){.badge{font-size:11px}.delivery strong{font-size:20px}.lang{padding:6px;font-size:11px}}
+@media print{#printPoster{display:block!important}}
+
+</style>
+<script type="application/json" id="cfg">
+{
+  "shopName":"SAHU KIRANA STORE",
+  "whatsapp":"7852882076",
+  "deliveryTime":"10-20 min",
+  "deliveryArea":"Gali no. 1 se 24, chhavani ramchandra pura",
+  "minimumOrder":99,
+  "deliveryCharge":10,
+  "freeDeliveryAbove":200,
+  "smallCartCharge":10,
+  "handlingCharge":3,
+  "isOpen":true,
+  "closedMessage":"Abhi dukaan band hai. Kripya dukaan khulne par order karein.",
+  "categories":["Atta Chawal Daal","Doodh Bread Ande","Masale aur Tel","Snacks aur Biscuit","Cold Drink","Saaf-Safai"],
+  "items":[
+    {"name":"Aashirvaad Atta","unit":"5 kg","price":265,"mrp":290,"category":"Atta Chawal Daal","emoji":"🌾","bg":"#fff1d6","photo":"","out":false},
+    {"name":"Basmati Chawal","unit":"1 kg","price":110,"mrp":125,"category":"Atta Chawal Daal","emoji":"🍚","bg":"#f7f0dc","photo":"","out":false},
+    {"name":"Toor Daal","unit":"1 kg","price":145,"mrp":160,"category":"Atta Chawal Daal","emoji":"🫘","bg":"#f9e8c8","photo":"","out":false},
+    {"name":"Moong Daal","unit":"1 kg","price":125,"mrp":140,"category":"Atta Chawal Daal","emoji":"🫘","bg":"#e8f2d6","photo":"","out":false},
+    {"name":"Amul Taaza Milk","unit":"500 ml","price":29,"mrp":30,"category":"Doodh Bread Ande","emoji":"🥛","bg":"#e7f4ff","photo":"","out":false},
+    {"name":"Fresh Bread","unit":"400 g","price":40,"mrp":45,"category":"Doodh Bread Ande","emoji":"🍞","bg":"#f8eadb","photo":"","out":false},
+    {"name":"Farm Eggs","unit":"6 pcs","price":48,"mrp":54,"category":"Doodh Bread Ande","emoji":"🥚","bg":"#fff4d9","photo":"","out":false},
+    {"name":"Amul Butter","unit":"100 g","price":58,"mrp":60,"category":"Doodh Bread Ande","emoji":"🧈","bg":"#fff2bd","photo":"","out":false},
+    {"name":"Haldi Powder","unit":"100 g","price":32,"mrp":38,"category":"Masale aur Tel","emoji":"🟡","bg":"#fff0bd","photo":"","out":false},
+    {"name":"Lal Mirch Powder","unit":"100 g","price":42,"mrp":48,"category":"Masale aur Tel","emoji":"🌶️","bg":"#ffe3dd","photo":"","out":false},
+    {"name":"Refined Soyabean Oil","unit":"1 L","price":135,"mrp":150,"category":"Masale aur Tel","emoji":"🫗","bg":"#fff1d0","photo":"","out":false},
+    {"name":"Jeera","unit":"100 g","price":38,"mrp":45,"category":"Masale aur Tel","emoji":"🌿","bg":"#eaf1d9","photo":"","out":false},
+    {"name":"Parle-G Biscuit","unit":"250 g","price":25,"mrp":30,"category":"Snacks aur Biscuit","emoji":"🍪","bg":"#f8e5ca","photo":"","out":false},
+    {"name":"Aloo Bhujia","unit":"200 g","price":40,"mrp":45,"category":"Snacks aur Biscuit","emoji":"🥨","bg":"#ffe9c7","photo":"","out":false},
+    {"name":"Kurkure Masala Munch","unit":"90 g","price":20,"mrp":20,"category":"Snacks aur Biscuit","emoji":"🍟","bg":"#ffe5d5","photo":"","out":false},
+    {"name":"Good Day Biscuit","unit":"200 g","price":35,"mrp":40,"category":"Snacks aur Biscuit","emoji":"🍪","bg":"#f4e8d6","photo":"","out":false},
+    {"name":"Thums Up","unit":"750 ml","price":40,"mrp":45,"category":"Cold Drink","emoji":"🥤","bg":"#fce4e4","photo":"","out":false},
+    {"name":"Sprite","unit":"750 ml","price":40,"mrp":45,"category":"Cold Drink","emoji":"🍋","bg":"#e8f6d9","photo":"","out":false},
+    {"name":"Surf Excel","unit":"1 kg","price":125,"mrp":145,"category":"Saaf-Safai","emoji":"🧺","bg":"#e3efff","photo":"","out":false},
+    {"name":"Vim Dishwash Bar","unit":" साबुन  बड़े","price":20,"mrp":25,"category":"Saaf-Safai","emoji":"🧽","bg":"#e5f5d9","photo":"","out":false}
+  ]
+}
+</script>
+</head>
+<body>
+<div id="authGate"><div id="authCard"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:42px">🛒</div><select class="lang" id="authLanguage" aria-label="Select language" style="background:#16833b"><option value="hi">हिंदी</option><option value="en">English</option></select></div><h1>SAHU KIRANA STORE</h1><p>Order karne ke liye apna 10 digit mobile number daalein. OTP ki zaroorat nahi hai.</p><div id="phoneArea"><label style="font-size:12px;font-weight:800">Mobile number</label><input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number"><button id="sendOtp">Login karein</button></div><div id="authMsg"></div><p class="subtle">Bina OTP ke number verify nahi hota. Sahi mobile number hi daalein.</p></div></div>
+<div class="head" id="mainHead">
+ <div class="top"><div class="delivery"><small>DELIVERY IN</small><strong id="deliveryTime">10-20 min</strong></div><div class="headtools"><select class="lang" id="languageSelect" aria-label="Select language"><option value="hi">हिंदी</option><option value="en">English</option></select><button id="logoutBtn">Logout</button><button class="badge" id="shopBadge">SAHU KIRANA STORE</button></div></div>
+ <div class="locationRow"><button class="headIcon" id="profileOpen" aria-label="Profile">👤</button><button class="area" id="locationOpen" style="background:none;color:white;text-align:left">📍 <span id="areaText"></span>　⌄</button><button class="headIcon" id="profileOpen2" aria-label="Profile">☻</button></div>
+ <input class="search" id="search" placeholder="🔎 Saamaan search karo..." autocomplete="off">
+</div>
+<div class="closed" id="closedBar"></div>
+<div id="productStatus" style="display:none;text-align:center;padding:8px 12px;background:#fff8df;color:#725400;font-size:12px"></div>
+ <section class="promo"><div><strong id="promoTitle">Roz ka saamaan, ab ghar par!</strong><span id="promoText">Apni list se chunein aur aasani se order karein.</span></div><div class="promoIcon">🛍️</div></section>
+<nav class="cats" id="cats"></nav>
+<main class="wrap"><div class="sectiontitle" id="listTitle">Aaj kya chahiye? 🛒</div><div class="grid" id="grid"></div><div id="empty" class="empty" hidden>Kuch nahi mila. Jo chahiye, order ke note mein likh do 🙂</div></main>
+<nav class="bottomnav"><button class="selected" id="navHome"><b>⌂</b>Home</button><button id="navAgain"><b>▣</b>Order Again</button><button id="navCategories"><b>▦</b>Categories</button><button id="navProfile"><b>♙</b>Profile</button></nav>
+<div class="cartbar"><div><small id="cartCount">0 items</small><strong id="cartTotal">₹0</strong></div><button id="openCart">Cart dekho →</button></div>
+<div class="modal" id="cartModal"><section class="sheet"><div class="sheethead"><h2 style="margin:0">Aapka Cart 🛒</h2><button class="close" id="closeCart">×</button></div><div id="cartLines"></div><div class="bill" id="bill"></div>
+<div class="formgrid">
+ <label>Aapka naam *<input id="custName" placeholder="Naam likhein" required></label>
+ <label>Mobile number<input id="custPhone" inputmode="numeric" readonly placeholder="Login ke baad yahan aayega"></label>
+ <label>Poora address *<textarea id="custAddress" rows="2" placeholder=" मकान नंबर, gali, landmark..." required></textarea></label>
+ <button class="locbtn" id="getLocation">📍 Meri location bhejo</button><div class="subtle" id="locationStatus">Location link optional hai.</div>
+ <label>Payment method<select id="payment"><option value="Online Payment">Online Payment (UPI / Card)</option><option value="Cash on Delivery">Cash on Delivery</option></select></label><div class="subtle" id="paymentInfo">Online payment gateway setup ke baad payment yahin complete hoga.</div>
+ <label>Order note<textarea id="note" rows="2" placeholder="Koi extra baat? (optional)"></textarea></label>
+</div><button class="send" id="sendOrder">Order place karein</button><button class="btn" id="repeatOrder" style="width:100%;margin-top:8px">Pichhla order dobara</button><p class="subtle">Order seedha store ke online system mein bhejein.</p></section></div>
+
+<div class="modal" id="addressModal"><section class="sheet addressSheet"><div class="sheethead"><h2 style="margin:0">Select delivery location</h2><button class="close" id="closeAddress">×</button></div><input class="addressSearch" id="addressSearch" placeholder="⌕  Kota mein area, colony, street ya PIN search karein..."><div id="addressSuggestions" style="display:none;background:#fff;border:1px solid #e5ebe5;border-radius:12px;overflow:hidden;margin:-8px 0 14px"></div><div style="color:#778078;margin:8px 0">📍 Kota, Rajasthan mein delivery location chunein</div><div style="color:#778078;margin:8px 0">Your saved addresses</div><div id="savedAddresses"></div><button class="send" id="useGps">📍 Use current location</button><div class="formgrid" style="margin-top:12px"><label>Address label<input id="newAddressLabel" placeholder="Home / Work"></label><label>Full address<textarea id="newAddressText" rows="3" placeholder="House no., street, landmark, area"></textarea></label><button class="send" id="saveAddress">Save this address</button></div></section></div>
+<div id="mapPickModal"><div id="mapPickHeader"><b>📍 Delivery location</b><button class="close" id="closeMapPick">×</button></div><div style="position:relative;flex:1;display:flex"><div id="pickMap" style="width:100%"></div><div class="mapPin">📍</div></div><div class="mapFooter"><div id="mapPickedAddress" style="font-size:13px;margin-bottom:9px;color:#37443a">Map ko move karke pin sahi jagah rakhein</div><button id="confirmMapPin">Confirm location</button></div></div>
+<div class="profilePage" id="profilePage"><div class="profileHero"><button class="close" id="closeProfile" style="position:absolute;left:16px;top:16px">‹</button><div class="avatar">👤</div><h2 id="profileName">Customer</h2><div id="profilePhone" style="color:#667080"></div></div><div class="profileCard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center"><button class="profileAction" id="myOrders">🛍️<br>Your orders</button><button class="profileAction" id="myWallet">₹<br>Wallet</button><button class="profileAction" id="needHelp">💬<br>Need help?</button></div><button class="profileAction">📱　App update available<br><small>Bug fixes and improvements</small></button><button class="profileAction">☼　Appearance　　LIGHT</button><button class="profileAction">⚙　Content preferences</button><div class="profileCard"><b>Your information</b><button class="profileAction" id="addressBook">▤　Address book　›</button><button class="profileAction" id="wishlist">♡　Your wishlist　›</button><button class="profileAction" id="editProfile">♙　Edit profile　›</button><button class="profileAction" id="profileLogout">↪　Logout</button></div></div>
+<div class="owner" id="owner"><div class="ownerbox"><div class="ownerhead"><h2>⚙️ Owner Panel</h2><button class="close" id="closeOwner">×</button></div>
+<div class="panel"><h3>Shop settings</h3><div class="fields" id="shopFields"></div><div style="margin-top:8px"><label><input type="checkbox" id="isOpen"> Dukaan abhi khuli hai</label></div><div class="subtle">WhatsApp number country code ke bina likhein.</div></div>
+<div class="panel"><h3>Categories</h3><div id="categoryEditor"></div><button class="btn" id="addCategory">+ Category jodo</button></div>
+<div class="panel"><h3>Products</h3><div id="itemEditor"></div><button class="btn" id="addItem">+ Naya item jodo</button></div>
+<button class="btn primary" id="preview">Preview</button><button class="btn yellow" id="download">Nayi file download</button><button class="btn" id="posterBtn">QR poster</button><p class="subtle">Preview ke baad Nayi file download dabayein. Download hui index.html ko apni hosting par upload karein.</p></div></div>
+<div id="printPoster"><div class="posterpage"><h1>GHAR BAITHE ORDER</h1><h2 id="posterShop"></h2><p>QR scan karo, saamaan chuno,<br>App se order karein</p><div class="qrbox" id="qrbox"></div><h2 id="posterTime"></h2><p id="posterArea"></p></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let savedAddresses=JSON.parse(localStorage.getItem('sahuAddresses')||'[]');
+let pickMap=null,pickedCoords=null,pickedAddressText='';
+function openMapPicker(lat=25.2138,lon=75.8648,label=''){$('mapPickModal').classList.add('show');pickedAddressText=label;$('mapPickedAddress').textContent=label||'Map ko move karke pin sahi jagah rakhein';setTimeout(()=>{if(!pickMap){pickMap=L.map('pickMap').setView([lat,lon],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(pickMap);pickMap.on('moveend',()=>{const c=pickMap.getCenter();pickedCoords={lat:c.lat,lon:c.lng};$('mapPickedAddress').textContent='📍 Pin yahan set hoga. Confirm dabayein.';});}else{pickMap.invalidateSize();pickMap.setView([lat,lon],16);}const c=pickMap.getCenter();pickedCoords={lat:c.lat,lon:c.lng};},250)}
+$('closeMapPick').onclick=()=>$('mapPickModal').classList.remove('show');
+$('confirmMapPin').onclick=async()=>{if(!pickedCoords)return;const c=pickedCoords;$('mapPickedAddress').textContent='Address mil raha hai…';try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+c.lat+'&lon='+c.lon);const j=await r.json();pickedAddressText=j.display_name||pickedAddressText||`${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`;}catch(e){pickedAddressText=pickedAddressText||`${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`;} $('newAddressText').value=pickedAddressText;$('addressSearch').value=pickedAddressText;$('newAddressLabel').value=$('newAddressLabel').value||'Home';mapLink='https://www.google.com/maps?q='+c.lat+','+c.lon;$('mapPickModal').classList.remove('show');$('mapPickedAddress').textContent='Location selected';};
+function refreshAddresses(){const box=$('savedAddresses');if(!box)return;box.innerHTML='';savedAddresses.forEach((a,i)=>{const el=document.createElement('div');el.className='addressCard';el.innerHTML='';const title=document.createElement('b');title.textContent=(a.label||'Home')+(a.selected?'　✓':'');const detail=document.createElement('p');detail.textContent=a.address;detail.style.color='#69736d';const choose=document.createElement('button');choose.className='btn';choose.textContent='Deliver here';choose.onclick=()=>{savedAddresses=savedAddresses.map((x,j)=>({...x,selected:j===i}));localStorage.setItem('sahuAddresses',JSON.stringify(savedAddresses));$('custAddress').value=a.address;$('areaText').textContent=a.label+' - '+a.address.slice(0,35);saveCustomer();refreshAddresses();$('addressModal').classList.remove('show')};const del=document.createElement('button');del.className='btn danger';del.textContent='Delete';del.onclick=()=>{savedAddresses.splice(i,1);localStorage.setItem('sahuAddresses',JSON.stringify(savedAddresses));refreshAddresses()};el.append(title,detail,choose,del);box.append(el)});}
+function openAddresses(){refreshAddresses();$('addressSearch').value='';$('addressSuggestions').style.display='none';$('addressModal').classList.add('show')}
+// Area / colony search using OpenStreetMap Nominatim (internet required)
+let addressSearchTimer=null, addressSearchController=null;
+$('addressSearch').addEventListener('input',()=>{
+ const q=$('addressSearch').value.trim(), box=$('addressSuggestions');
+ clearTimeout(addressSearchTimer); if(addressSearchController)addressSearchController.abort();
+ if(q.length<3){box.style.display='none';box.innerHTML='';return;}
+ box.style.display='block';box.innerHTML='<div style="padding:12px;color:#68736b;font-size:13px">Searching locations…</div>';
+ addressSearchTimer=setTimeout(async()=>{
+  try{
+   addressSearchController=new AbortController();
+   const query=/rajasthan|india/i.test(q)?q:(q+', Kota, Rajasthan, India');
+   const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=in&limit=8&viewbox=75.72,25.34,76.02,25.10&bounded=0&q='+encodeURIComponent(query);
+   const res=await fetch(url,{signal:addressSearchController.signal,headers:{'Accept':'application/json'}});
+   if(!res.ok)throw new Error('Search unavailable');
+   const rows=await res.json();box.innerHTML='';
+   if(!rows.length){box.innerHTML='<div style="padding:12px;color:#68736b;font-size:13px">Koi location nahi mili. Thoda aur detail likhein ya address manually bharein.</div>';return;}
+   rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;text-align:left;padding:12px;background:#fff;border:0;border-bottom:1px solid #edf1ed;color:#26352a;font-size:13px';b.textContent='📍 '+row.display_name;b.onclick=()=>{box.style.display='none';box.innerHTML='';openMapPicker(parseFloat(row.lat),parseFloat(row.lon),row.display_name);};box.append(b);});
+  }catch(err){if(err.name!=='AbortError'){box.innerHTML='<div style="padding:12px;color:#68736b;font-size:13px">Search abhi nahi chal rahi. Aap poora address manually likh sakte hain.</div>';}}
+ },450);
+});
+
+$('locationOpen').onclick=openAddresses;$('closeAddress').onclick=()=>$('addressModal').classList.remove('show');$('saveAddress').onclick=()=>{const address=$('newAddressText').value.trim();if(!address){alert('Poora address likhein.');return}savedAddresses.push({label:$('newAddressLabel').value.trim()||'Home',address,lat:pickedCoords?.lat||null,lon:pickedCoords?.lon||null,selected:savedAddresses.length===0});localStorage.setItem('sahuAddresses',JSON.stringify(savedAddresses));$('custAddress').value=address;$('areaText').textContent=address.slice(0,42);saveCustomer();$('newAddressText').value='';$('newAddressLabel').value='';refreshAddresses();$('addressModal').classList.remove('show')};
+$('useGps').onclick=()=>{if(!navigator.geolocation){alert('Is browser mein GPS support nahi hai.');return;}$('useGps').textContent='Location dhoondh rahe hain…';navigator.geolocation.getCurrentPosition(async pos=>{ $('useGps').textContent='📍 Use current location'; const lat=pos.coords.latitude,lon=pos.coords.longitude; let label=''; try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat='+lat+'&lon='+lon);const j=await r.json();label=j.display_name||'';}catch(e){} openMapPicker(lat,lon,label);},err=>{$('useGps').textContent='📍 Use current location';alert('Location nahi mili. Phone Location ON karein aur browser permission Allow karein.');},{enableHighAccuracy:true,timeout:20000,maximumAge:30000});};
+function openProfile(){const name=$('custName').value.trim()||'Customer';$('profileName').textContent=name;$('profilePhone').textContent=$('custPhone').value;$('profilePage').classList.add('show')}
+$('profileOpen').onclick=openProfile;$('profileOpen2').onclick=openProfile;$('navProfile').onclick=openProfile;$('closeProfile').onclick=()=>$('profilePage').classList.remove('show');$('profileLogout').onclick=()=>$('logoutBtn').click();$('editProfile').onclick=()=>{ $('profilePage').classList.remove('show');$('cartModal').classList.add('show');$('custName').focus()};$('addressBook').onclick=()=>{ $('profilePage').classList.remove('show');openAddresses()};$('myOrders').onclick=()=>alert('Aapke orders ka live history feature backend setup ke baad yahan dikhega.');$('myWallet').onclick=()=>alert('Wallet feature abhi available nahi hai.');$('needHelp').onclick=()=>alert('Customer support chat backend setup ke baad yahan khulega.');$('navHome').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('navCategories').onclick=()=>{$('cats').scrollIntoView({behavior:'smooth'});};$('navAgain').onclick=()=>$('repeatOrder').click();
+const originalHTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+let cfg=JSON.parse($('cfg').textContent), cart={},activeCat='Sab',mapLink='',badgeTaps=0;
+let currentLanguage=localStorage.getItem('sahuLanguage')||'hi';
+const translations={
+ hi:{
+  loginHint:'Order karne ke liye apna 10 digit mobile number daalein. OTP ki zaroorat nahi hai.',
+  mobile:'Mobile number',login:'Login karein',logout:'Logout',search:'🔎 Saamaan search karo...',
+  promoTitle:'Roz ka saamaan, ab ghar par!',promoText:'Apni list se chunein aur aasani se order karein.',
+  listTitle:'Aaj kya chahiye? 🛒',cart:'Cart dekho →',cartEmpty:'Cart dekho',
+  cartTitle:'Aapka Cart 🛒',name:'Aapka naam *',address:'Poora address *',
+  location:'📍 Meri location bhejo',locationOptional:'Location link optional hai.',
+  payment:'Payment choice',note:'Order note',send:'Order place karein',
+  repeat:'Pichhla order dobara',delivery:'DELIVERY IN',all:'Sab'
+ },
+ en:{
+  loginHint:'Enter your 10-digit mobile number to start shopping. No OTP required.',
+  mobile:'Mobile number',login:'Continue',logout:'Logout',search:'🔎 Search for groceries...',
+  promoTitle:'Daily essentials, delivered home!',promoText:'Choose what you need and place your order easily.',
+  listTitle:'What do you need today? 🛒',cart:'View cart →',cartEmpty:'View cart',
+  cartTitle:'Your Cart 🛒',name:'Your name *',address:'Full address *',
+  location:'📍 Share my location',locationOptional:'Location link is optional.',
+  payment:'Payment method',note:'Order note',send:'Place order',
+  repeat:'Repeat previous order',delivery:'DELIVERY IN',all:'All'
+ }
+};
+function applyLanguage(lang){
+ currentLanguage=lang==='en'?'en':'hi';localStorage.setItem('sahuLanguage',currentLanguage);
+ const t=translations[currentLanguage];
+ $('authLanguage').value=currentLanguage;$('languageSelect').value=currentLanguage;
+ $('authCard').querySelector('p').textContent=t.loginHint;
+ $('authCard').querySelector('label').textContent=t.mobile;
+ $('sendOtp').textContent=t.login;$('logoutBtn').textContent=t.logout;
+ $('search').placeholder=t.search;$('promoTitle').textContent=t.promoTitle;$('promoText').textContent=t.promoText;
+ $('listTitle').textContent=t.listTitle;$('openCart').textContent=totals().count?t.cart:t.cartEmpty;
+ $('cartCount').textContent=totals().count+(currentLanguage==='en'?' items':' items');
+ $('custName').previousSibling && ($('custName').parentElement.childNodes[0].textContent=t.name);
+ $('custAddress').parentElement.childNodes[0].textContent=t.address;
+ $('getLocation').textContent=t.location;$('locationStatus').textContent=t.locationOptional;
+ $('payment').parentElement.childNodes[0].textContent=t.payment;
+ $('note').parentElement.childNodes[0].textContent=t.note;
+ $('sendOrder').textContent=t.send;$('repeatOrder').textContent=t.repeat;
+ if($('cartModal').classList.contains('show'))$('cartModal').querySelector('h2').textContent=t.cartTitle;
+}
+$('authLanguage').addEventListener('change',e=>applyLanguage(e.target.value));
+$('languageSelect').addEventListener('change',e=>applyLanguage(e.target.value));
+
+// Supabase public connection: publishable key is intended for browser use; never put a secret key here.
+const SUPABASE_URL='https://tdhpqillkbhxfnsyyjdm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_KaJaVjKL6n0twfrIK_Uisg_xds1awKj';
+const supa = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const authMsg=(s)=>$('authMsg').textContent=s;
+function showStore(phone){$('authGate').style.display='none';$('custPhone').value=phone;$('custPhone').readOnly=true;saveCustomer();}
+function checkLogin(){try{const phone=localStorage.getItem('sahuGuestPhone')||'';if(/^\d{10}$/.test(phone)){showStore(phone);return true}}catch(e){}return false;}
+$('sendOtp').onclick=()=>{let n=$('loginPhone').value.replace(/\D/g,'');if(!/^\d{10}$/.test(n)){authMsg('Sahi 10 digit mobile number likhein.');return}localStorage.setItem('sahuGuestPhone',n);showStore(n);authMsg('Login successful!');};
+$('logoutBtn').onclick=()=>{localStorage.removeItem('sahuGuestPhone');$('custPhone').value='';$('authGate').style.display='flex';$('loginPhone').value='';authMsg('');};
+
+const money=n=>'₹'+Number(n||0).toFixed(0);
+const saveCustomer=()=>{localStorage.setItem('sahuCustomer',JSON.stringify({name:$('custName').value,phone:$('custPhone').value,address:$('custAddress').value}));};
+function initCustomer(){try{let x=JSON.parse(localStorage.getItem('sahuCustomer')||'{}');$('custName').value=x.name||'';$('custPhone').value=x.phone||'';$('custAddress').value=x.address||'';}catch(e){}}
+function qty(id){return cart[id]||0}
+function render(){
+ $('shopBadge').textContent=cfg.shopName;$('deliveryTime').textContent=cfg.deliveryTime;$('areaText').textContent=cfg.deliveryArea;
+ $('closedBar').style.display=cfg.isOpen?'none':'block';$('closedBar').textContent=cfg.closedMessage||'Dukaan abhi band hai.';
+ $('cats').innerHTML='';['Sab',...cfg.categories].forEach(c=>{let b=document.createElement('button');b.textContent=(c==='Sab'&&currentLanguage==='en')?'All':c;b.className=activeCat===c?'active':'';b.onclick=()=>{activeCat=c;render()};$('cats').append(b)});
+ let q=$('search').value.trim().toLowerCase(),shown=cfg.items.map((p,i)=>({...p,_i:i})).filter(p=>(activeCat==='Sab'||p.category===activeCat)&&(!q||p.name.toLowerCase().includes(q)));
+ $('grid').innerHTML='';$('empty').hidden=shown.length>0;
+ shown.forEach(p=>{let card=document.createElement('article');card.className='card'+(p.out?' out':'');let tile=document.createElement('div');tile.className='tile';tile.style.background=p.bg||'#eef5e9';if(p.photo){let im=document.createElement('img');im.src=p.photo;im.alt=p.name;im.onerror=()=>{im.remove();tile.textContent=p.emoji||'🛒'};tile.append(im)}else tile.textContent=p.emoji||'🛒';
+ let tag=document.createElement('span');tag.className='tag';tag.textContent=cfg.deliveryTime;tile.append(tag);
+ let name=document.createElement('div');name.className='pname';name.textContent=p.name;let unit=document.createElement('div');unit.className='unit';unit.textContent=p.unit;
+ let price=document.createElement('div');price.className='price';price.textContent=money(p.price);if(p.mrp>p.price){let mrp=document.createElement('span');mrp.className='mrp';mrp.textContent=money(p.mrp);price.append(mrp)}
+ let actions=document.createElement('div');actions.className='actions';if(p.out){let out=document.createElement('span');out.className='outlabel';out.textContent='Khatam';actions.append(out)}else if(qty(p._i)){let box=document.createElement('div');box.className='qty';let minus=document.createElement('button');minus.textContent='−';minus.onclick=()=>change(p._i,-1);let n=document.createElement('span');n.textContent=qty(p._i);let plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>change(p._i,1);box.append(minus,n,plus);actions.append(box)}else{let add=document.createElement('button');add.className='add';add.textContent='ADD +';add.onclick=()=>change(p._i,1);actions.append(add)}
+ card.append(tile,name,unit,price,actions);$('grid').append(card)});
+ updateCartBar();
+}
+function change(i,d){let p=cfg.items[i];if(!p||p.out)return;cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];render();if($('cartModal').classList.contains('show'))renderCart()}
+function totals(){let items=0,mrp=0,count=0;Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(p){items+=p.price*q;mrp+=(p.mrp||p.price)*q;count+=q}});if(count===0)return{items:0,mrp:0,savings:0,delivery:0,smallCart:0,handling:0,total:0,count:0,more:200};let below200=items<200;let delivery=below200?Number(cfg.deliveryCharge||10):0;let smallCart=below200?Number(cfg.smallCartCharge||10):0;let handling=Number(cfg.handlingCharge||3);return{items,mrp,savings:Math.max(0,mrp-items),delivery,smallCart,handling,total:items+delivery+smallCart+handling,count,more:Math.max(0,200-items)}}
+function updateCartBar(){let t=totals();$('cartCount').textContent=t.count+' items';$('cartTotal').textContent=money(t.total);$('openCart').textContent=t.count?'Cart dekho →':'Cart dekho'}
+function renderCart(){let t=totals();$('cartModal').querySelector('h2').textContent=translations[currentLanguage].cartTitle;$('cartLines').innerHTML='';Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(!p)return;let row=document.createElement('div');row.className='cartline';let title=document.createElement('div');title.innerHTML='';let b=document.createElement('b');b.textContent=p.name;let small=document.createElement('div');small.className='subtle';small.textContent=p.unit+' · '+money(p.price);title.append(b,small);let controls=document.createElement('div');controls.className='qty';let m=document.createElement('button');m.textContent='−';m.onclick=()=>change(+i,-1);let n=document.createElement('span');n.textContent=q;let a=document.createElement('button');a.textContent='+';a.onclick=()=>change(+i,1);controls.append(m,n,a);let amount=document.createElement('b');amount.textContent=money(p.price*q);row.append(title,controls,amount);$('cartLines').append(row)});
+ $('bill').innerHTML=`<div class="billrow"><span>Items total</span><b>${money(t.items)}</b></div><div class="billrow"><span>MRP se bachat</span><b style="color:#16833b">− ${money(t.savings)}</b></div><div class="billrow"><span>Delivery charge ${t.items<200?'(₹200 se kam)':'(₹200 ya zyada)'}</span><b>${t.delivery?money(t.delivery):'FREE'}</b></div>${t.smallCart?`<div class="billrow"><span>Small cart charge</span><b>${money(t.smallCart)}</b></div>`:''}${t.count?`<div class="billrow"><span>Handling charge</span><b>${money(t.handling)}</b></div>`:''}${t.more?`<div class="hint">${money(t.more)} aur jodein, delivery aur small cart charge bach jayega.</div>`:''}<div class="billrow grand"><span>Grand total</span><span>${money(t.total)}</span></div>`;
+ $('sendOrder').disabled=(!t.count||t.items<cfg.minimumOrder||!cfg.isOpen);
+ $('sendOrder').textContent=!cfg.isOpen?'Dukaan band hai':t.items<cfg.minimumOrder?`Minimum order ${money(cfg.minimumOrder)} hai`:'Order place karein';
+}
+function openCart(){renderCart();$('cartModal').classList.add('show')}
+$('openCart').onclick=openCart;$('closeCart').onclick=()=>$('cartModal').classList.remove('show');$('cartModal').addEventListener('click',e=>{if(e.target===$('cartModal'))$('cartModal').classList.remove('show')});
+$('search').addEventListener('input',render);
+$('payment').addEventListener('change',()=>{$('paymentInfo').textContent=$('payment').value==='Online Payment'?'Online payment gateway connect hone tak payment Pending rahega. Abhi Cash on Delivery fully available hai.':'Order delivery par cash se pay karein.';});
+$('getLocation').onclick=()=>{
+  const status=$('locationStatus');
+  if(!window.isSecureContext){
+    status.textContent='Location ke liye website ko HTTPS link par kholein (http/file preview mein browser rok sakta hai).';
+    return;
+  }
+  if(!navigator.geolocation){
+    status.textContent='Is browser mein location support nahi hai. Chrome mein kholkar try karein.';
+    return;
+  }
+  status.textContent='Location le rahe hain... GPS on rakhein aur permission Allow karein.';
+  const success=pos=>{
+    mapLink=`https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+    status.textContent='✅ Location mil gayi. Order ke saath Google Maps link bhej diya jayega.';
+  };
+  const failure=err=>{
+    if(err.code===1) status.textContent='Location permission deny hai. Browser Settings > Site settings > Location mein Allow karein.';
+    else if(err.code===2) status.textContent='Location nahi mil rahi. Phone ka GPS/Location ON karke khuli jagah par dobara try karein.';
+    else if(err.code===3) status.textContent='Location lene mein time lag raha hai. GPS ON karke dobara button dabayein.';
+    else status.textContent='Location error aayi. GPS aur browser permission check karke dobara try karein.';
+  };
+  navigator.geolocation.getCurrentPosition(success,err=>{
+    if(err.code===3 || err.code===2){
+      status.textContent='GPS se location nahi mili, network location try kar rahe hain...';
+      navigator.geolocation.getCurrentPosition(success,failure,{enableHighAccuracy:false,timeout:30000,maximumAge:60000});
+    } else failure(err);
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+$('sendOrder').onclick=async()=>{
+ let t=totals();
+ if(!cfg.isOpen){alert(cfg.closedMessage);return}
+ if(t.items<cfg.minimumOrder){alert('Minimum order '+money(cfg.minimumOrder)+' hai.');return}
+ let name=$('custName').value.trim(),address=$('custAddress').value.trim(),phone=$('custPhone').value.replace(/\D/g,'');
+ if(!/^\d{10}$/.test(phone)){alert('Pehle mobile number se login karein.');return}
+ if(!name||!address){alert('Naam aur poora address zaroor bharein.');return}
+ if(!Object.keys(cart).length){alert('Cart khaali hai.');return}
+ const btn=$('sendOrder');btn.disabled=true;btn.textContent='Order bheja ja raha hai...';
+ const items=Object.entries(cart).map(([i,q])=>{let p=cfg.items[+i];return {product_name:p.name,unit:p.unit,quantity:q,unit_price:p.price,line_total:p.price*q}});
+ const paymentMethod=$('payment').value;const payload={customer_name:name,customer_phone:phone,delivery_address:address,items,items_total:t.items,delivery_charge:t.delivery,small_cart_charge:t.smallCart,handling_charge:t.handling,total_amount:t.total,payment_method:paymentMethod,payment_status:paymentMethod==='Online Payment'?'Pending':'Cash on Delivery',customer_note:$('note').value.trim(),customer_location:mapLink||null,status:'New'};
+ try{
+  const response=await fetch(SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/orders',{
+   method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(payload)
+  });
+  const body=await response.text();let saved;try{saved=JSON.parse(body)}catch(e){saved=null}
+  if(!response.ok)throw new Error((saved?.message||body||'Supabase error').slice(0,260));
+  const order=saved?.[0]||saved||{};const orderId=order.id||order.order_id||order.order_number||'Submitted';
+  localStorage.setItem('sahuLastOrder',JSON.stringify({cart:{...cart},customer:{name,phone,address},note:$('note').value,payment:$('payment').value}));saveCustomer();
+  cart={};render();$('cartModal').classList.remove('show');
+  alert('🎉 Order place ho gaya!\nOrder ID: '+orderId+'\nPayment: '+paymentMethod+(paymentMethod==='Online Payment'?' (Payment Pending - online gateway abhi connect nahi hai)':'')+'\nStore aapka order confirm karega.');
+ }catch(err){console.error(err);alert('Order save nahi hua: '+err.message+'\nSupabase mein orders table aur INSERT policy configure honi chahiye.');}
+ finally{btn.disabled=false;btn.textContent='Order place karein';renderCart();}
+};
+$('repeatOrder').onclick=()=>{try{let last=JSON.parse(localStorage.getItem('sahuLastOrder')||'null');if(!last){alert('Abhi koi pichhla order nahi hai.');return}cart={};Object.entries(last.cart||{}).forEach(([i,q])=>{if(cfg.items[+i]&&!cfg.items[+i].out)cart[i]=q});$('custName').value=last.customer?.name||'';$('custPhone').value=last.customer?.phone||'';$('custAddress').value=last.customer?.address||'';$('note').value=last.note||'';$('payment').value=last.payment||'Cash on Delivery';render();renderCart();alert('Pichhla order cart mein add ho gaya. Details check karke bhejein.')}catch(e){alert('Pichhla order load nahi hua.')}};
+$('shopBadge').onclick=null; // Public customer site: owner panel trigger disabled
+function openOwner(){buildOwner();$('owner').classList.add('show')}
+$('closeOwner').onclick=()=>$('owner').classList.remove('show');
+function inputField(label,key,type='text',wide=false){return `<label class="${wide?'wide':''}">${label}<input data-key="${key}" type="${type}" value="${String(cfg[key]??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></label>`}
+function buildOwner(){
+ $('shopFields').innerHTML=inputField('Shop name','shopName')+inputField('WhatsApp 10 digit','whatsapp')+inputField('Delivery time','deliveryTime')+inputField('Delivery area','deliveryArea')+inputField('Minimum order ₹','minimumOrder','number')+inputField('Delivery charge ₹','deliveryCharge','number')+inputField('Free delivery above ₹','freeDeliveryAbove','number')+inputField('Small cart charge ₹','smallCartCharge','number')+inputField('Handling charge ₹','handlingCharge','number')+inputField('Closed message','closedMessage','text',true);
+ $('isOpen').checked=!!cfg.isOpen;
+ $('categoryEditor').innerHTML=cfg.categories.map((c,i)=>`<div class="owneritem"><input data-cat="${i}" value="${esc(c)}"><button class="btn danger" data-delcat="${i}">Delete</button></div>`).join('');
+ $('itemEditor').innerHTML=cfg.items.map((p,i)=>itemForm(p,i)).join('');
+ $('categoryEditor').querySelectorAll('[data-delcat]').forEach(b=>b.onclick=()=>{let i=+b.dataset.delcat;let cat=cfg.categories[i];if(cfg.items.some(x=>x.category===cat)&&!confirm('Is category ke products bhi reh jayenge. Delete category?'))return;cfg.categories.splice(i,1);buildOwner()});
+}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function itemForm(p,i){return `<div class="panel" style="margin:8px 0;padding:9px"><div class="owneritem"><input data-item="${i}" data-field="name" placeholder="Naam" value="${esc(p.name)}"><input data-item="${i}" data-field="unit" placeholder="Unit" value="${esc(p.unit)}"><input data-item="${i}" data-field="price" type="number" placeholder="Price" value="${p.price}"><input data-item="${i}" data-field="mrp" type="number" placeholder="MRP" value="${p.mrp??''}"><input data-item="${i}" data-field="emoji" placeholder="Emoji" value="${esc(p.emoji)}"><input data-item="${i}" data-field="bg" placeholder="Background colour" value="${esc(p.bg)}"><select data-item="${i}" data-field="category">${cfg.categories.map(c=>`<option ${c===p.category?'selected':''}>${esc(c)}</option>`).join('')}</select><input data-item="${i}" data-field="photo" placeholder="Photo link (optional)" value="${esc(p.photo)}"><label><input type="checkbox" data-item="${i}" data-field="out" ${p.out?'checked':''}> Khatam</label><button class="btn danger" data-delitem="${i}">Delete item</button></div></div>`}
+function collectOwner(){
+ $('shopFields').querySelectorAll('[data-key]').forEach(el=>{let k=el.dataset.key;cfg[k]=['minimumOrder','deliveryCharge','freeDeliveryAbove','smallCartCharge','handlingCharge'].includes(k)?Number(el.value):el.value});
+ cfg.isOpen=$('isOpen').checked;
+ $('categoryEditor').querySelectorAll('[data-cat]').forEach(el=>{cfg.categories[+el.dataset.cat]=el.value.trim()});
+ $('itemEditor').querySelectorAll('[data-item]').forEach(el=>{let i=+el.dataset.item,k=el.dataset.field;if(k==='out')cfg.items[i][k]=el.checked;else if(k==='price'||k==='mrp')cfg.items[i][k]=Number(el.value)||0;else cfg.items[i][k]=el.value});
+}
+$('addCategory').onclick=()=>{collectOwner();let c=prompt('Nayi category ka naam?');if(c&&c.trim()){cfg.categories.push(c.trim());buildOwner()}};
+$('addItem').onclick=()=>{collectOwner();cfg.items.push({name:'Naya item',unit:'1 pcs',price:0,mrp:0,category:cfg.categories[0]||'Sab',emoji:'🛒',bg:'#eef5e9',photo:'',out:false});buildOwner()};
+$('preview').onclick=()=>{collectOwner();$('owner').classList.remove('show');activeCat='Sab';render();alert('Preview update ho gaya. Ye changes isi page par hain; permanent file ke liye Nayi file download karein.')};
+$('download').onclick=()=>{collectOwner();let escaped=JSON.stringify(cfg,null,2).replace(/</g,'\\u003c');let output=originalHTML.replace(/<script type="application\/json" id="cfg">[\s\S]*?<\/script>/,`<script type="application/json" id="cfg">\n${escaped}\n<\/script>`);let blob=new Blob([output],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('posterBtn').onclick=()=>{
+ collectOwner();
+ const currentUrl=/^https?:\/\//i.test(location.href)?location.href.split('?')[0]:'';
+ let link=prompt('Apni LIVE website ka link paste karein. Pehle index.html ko Netlify par upload karke mila hua https:// link yahan dalein.',currentUrl);
+ if(!link)return;
+ link=link.trim();
+ if(!/^https?:\/\//i.test(link)){alert('Ye local file ka link hai. QR banane ke liye pehle website ko internet par publish karein aur https:// wala public link dalein.');return}
+ $('posterShop').textContent=cfg.shopName;
+ $('posterTime').textContent='Delivery: '+cfg.deliveryTime;
+ $('posterArea').textContent=cfg.deliveryArea;
+ $('qrbox').innerHTML='QR ban raha hai...';
+ const showFallback=()=>{
+   const img=document.createElement('img');
+   img.alt='Store QR code';
+   img.style.width='100%';img.style.height='100%';img.style.objectFit='contain';
+   img.src='https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=10&data='+encodeURIComponent(link);
+   img.onload=()=>{$('qrbox').replaceChildren(img);setTimeout(()=>window.print(),250)};
+   img.onerror=()=>{$('qrbox').textContent='QR nahi ban paya. Internet check karein.';alert('QR service load nahi hui. Internet connection check karke dobara try karein.')};
+ };
+ const makeWithLibrary=()=>{
+   try{const qr=qrcode(0,'M');qr.addData(link);qr.make();$('qrbox').innerHTML=qr.createSvgTag(6,2);setTimeout(()=>window.print(),250)}
+   catch(e){showFallback()}
+ };
+ if(typeof window.qrcode==='function'){makeWithLibrary();return}
+ const s=document.createElement('script');
+ s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';
+ s.onload=makeWithLibrary;
+ s.onerror=showFallback;
+ document.head.append(s);
+};
+async function loadSupabaseProducts(){
+ const status=$('productStatus');
+ status.style.display='block';
+ status.textContent='Supabase se products connect ho rahe hain...';
+ try{
+  const base=SUPABASE_URL.replace(/\/+$/,'');
+  const endpoint=base+'/rest/v1/products?select=*';
+  const res=await fetch(endpoint,{
+   method:'GET',
+   headers:{
+    apikey:SUPABASE_PUBLISHABLE_KEY,
+    Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY,
+    Accept:'application/json'
+   },
+   cache:'no-store'
+  });
+  if(!res.ok){
+   const detail=(await res.text()).slice(0,500);
+   if(res.status===401 || res.status===403)
+    throw new Error('Permission/RLS error ('+res.status+'). products table par SELECT policy check karein. '+detail);
+   if(res.status===404)
+    throw new Error('public.products table nahi mili (404). Supabase mein products table banayein. '+detail);
+   throw new Error('Supabase HTTP '+res.status+': '+detail);
+  }
+  const rows=await res.json();
+  if(!Array.isArray(rows)) throw new Error('Supabase response list format mein nahi hai.');
+  if(rows.length){
+   const pick=(row,keys)=>{for(const key of keys){if(row[key]!==undefined && row[key]!==null && row[key]!=='') return row[key];}return '';};
+   const mapped=rows.map((row,index)=>{
+    const name=pick(row,['name','product_name','title','item_name']);
+    const price=pick(row,['price','selling_price','sale_price','amount']);
+    const image=pick(row,['image_url','image','photo','photo_url']);
+    const available=pick(row,['available','is_available','in_stock']);
+    return {
+     name:String(name||('Product '+(index+1))),
+     unit:String(pick(row,['unit','size','weight'])||'1 pcs'),
+     price:Number(price)||0,
+     mrp:Number(pick(row,['mrp','original_price','list_price'])||price)||0,
+     category:String(pick(row,['category','category_name'])||'Products'),
+     emoji:'🛒',bg:'#eef5e9',photo:String(image||''),
+     out:available===false || available===0 || String(available).toLowerCase()==='false'
+    };
+   });
+   cfg.items=mapped;
+   cfg.categories=[...new Set(mapped.map(p=>p.category))];
+   activeCat='Sab';
+   status.textContent='✅ Supabase connected: '+rows.length+' products load ho gaye.';
+  }else{
+   status.textContent='✅ Supabase connected hai, lekin public.products table khaali hai. Supabase Table Editor mein products add karein.';
+  }
+ }catch(err){
+  console.error('Supabase products load error:',err);
+  status.textContent='⚠️ Products load nahi hue: '+(err.message||'Unknown error')+' | Local demo products dikh rahe hain.';
+ }
+ render();
+}
+initCustomer();applyLanguage(currentLanguage);loadSupabaseProducts();checkLogin(); // Mobile-number-only guest login; number is not verified
+})();
+</script>
+</body></html>
