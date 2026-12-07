@@ -31,4 +31,4 @@ class MainActivity : Activity() {
         private const val NOTIFICATION_REQUEST = 104
 
         private const val APP_URL =
-            "https://fantastic-souffle-27b01
+    private const val APP_URL = "https://fantastic-souffle-27b01e.netlify.app/"
