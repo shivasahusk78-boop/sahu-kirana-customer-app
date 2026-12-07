@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f7c600"><link rel="manifest" href="manifest.webmanifest">
+<title>SAHU KIRANA STAFF</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><span class="logo">SK</span><div><b>SAHU KIRANA</b><small>STAFF PARTNER</small></div></div><button id="logoutBtn" class="ghost hidden">Logout</button></header>
+<main>
+<section id="authView" class="panel">
+<div class="eyebrow">STAFF ACCESS</div><h1>Welcome back 👋</h1><p class="muted">अपने कर्मचारी अकाउंट से लॉगिन करें</p>
+<form id="loginForm"><label>Email<input id="email" type="email" placeholder="name@example.com" required autocomplete="username"></label><label>Password<input id="password" type="password" placeholder="Password" required autocomplete="current-password"></label><button class="primary" type="submit">Email से Login करें</button></form>
+<div class="row between"><button id="forgotBtn" class="link">Password भूल गए?</button></div>
+<p class="muted">नया अकाउंट केवल Admin/Manager द्वारा अधिकृत तरीके से बनाया जाएगा।</p>
+</section>
+<section id="pendingView" class="panel hidden"><h2>Profile Verification Pending</h2><p>काम शुरू करने से पहले अपनी जानकारी भरें। Submit करने के बाद Admin verification करेगा।</p><button id="profileBtn" class="primary">Profile पूरा करें</button><div id="pendingProfileForm" class="hidden" style="margin-top:16px"></div></section>
+<section id="dashboardView" class="hidden">
+<div class="welcome"><div><small>नमस्ते,</small><h2 id="staffName">Staff</h2><span id="storeName" class="muted">Store assign होना बाकी</span></div><span id="statusPill" class="pill">OFFLINE</span></div>
+<div class="stats"><div class="stat"><small>आज के Orders</small><b id="todayOrders">0</b></div><div class="stat"><small>आज की कमाई</small><b id="todayEarnings">₹0</b></div></div>
+<div class="onlineCard"><div><b>काम के लिए उपलब्ध</b><small>Online होने पर नए ऑर्डर मिल सकते हैं</small></div><label class="switch"><input id="onlineToggle" type="checkbox"><span></span></label></div>
+<div class="sectionTitle"><h3>काम का मेन्यू</h3></div>
+<div class="grid">
+<button data-tab="orders" class="tile"><span>🛒</span>My Orders</button><button data-tab="shifts" class="tile"><span>🗓️</span>Shift Booking</button>
+<button data-tab="attendance" class="tile"><span>🕒</span>Attendance</button><button data-tab="earnings" class="tile"><span>💰</span>Earnings</button>
+<button data-tab="profile" class="tile"><span>👤</span>My Profile</button><button data-tab="admin" id="adminTile" class="tile hidden"><span>🛠️</span>Admin Panel</button><button data-tab="support" class="tile"><span>🎧</span>Help & Support</button>
+</div>
+<section id="contentPanel" class="panel contentPanel"><h3>आज का काम</h3><p class="muted">ऑर्डर आने पर यहाँ दिखाई देंगे।</p><div id="ordersList"></div></section>
+</section>
+</main><nav id="bottomNav" class="hidden"><button data-tab="home">Home</button><button data-tab="orders">Orders</button><button data-tab="shifts">Shifts</button><button data-tab="profile">Profile</button></nav>
+<div id="toast" role="status"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase/config.js"></script><script src="app.js"></script>
+</body></html>
