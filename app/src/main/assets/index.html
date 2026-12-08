@@ -61,6 +61,21 @@ body{background:#f4f7f4}
 
 .wishHeart{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;color:#16833b;font-size:19px;box-shadow:0 1px 5px #0002;z-index:2}
 .wishPage{display:none;position:fixed;inset:0;z-index:75;overflow:auto;background:#f5f8f2;padding:16px 14px 90px}.wishPage.show{display:block}
+
+/* New customer features: quick actions, live deals shelf and sorting */
+.quickActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px 4px;background:#fff}
+.quickActions button{min-width:0;background:#f3f8f2;border:1px solid #e5eee5;border-radius:13px;padding:10px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#174b2a;transition:transform .16s ease,box-shadow .16s ease}
+.quickActions button:active,.dealCard:active,.card:active{transform:scale(.97)}
+.quickActions span{font-size:23px;line-height:1.1}.quickActions b{font-size:11px}.quickActions small{font-size:9px;color:#738076}
+.dealSection{padding:12px 12px 5px;background:#fff;margin-top:5px}
+.dealHeading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px;color:#1b3522}.dealHeading b{font-size:16px}.dealHeading small{display:block;font-size:10px;color:#7a857c;margin-top:2px}.dealHeading button{background:#fff3bd;color:#725600;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:850}
+.dealRail{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}.dealRail::-webkit-scrollbar{display:none}
+.dealCard{flex:0 0 145px;background:#fffdf3;border:1px solid #f3e7b6;border-radius:13px;padding:8px;position:relative;transition:transform .16s ease}.dealCard .dealEmoji{height:65px;border-radius:9px;background:#fff4c9;display:grid;place-items:center;font-size:32px}.dealCard .dealOff{position:absolute;top:12px;left:12px;background:#dff3df;color:#12652f;border-radius:8px;padding:3px 6px;font-size:9px;font-weight:900}.dealCard b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}.dealCard .dealPrice{font-size:13px;font-weight:900;margin-top:4px}.dealCard button{width:100%;margin-top:6px;background:#16833b;color:#fff;border-radius:8px;padding:7px;font-size:11px;font-weight:900}
+.listToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 2px 10px}.listToolbar .sectiontitle{margin:0}.listToolbar select{max-width:145px;border:1px solid #dce8dc;background:#fff;border-radius:9px;padding:8px 7px;color:#31533a;font-size:10px;font-weight:750}
+.card{transition:transform .16s ease,box-shadow .16s ease;animation:cardIn .22s ease both}.card:active{box-shadow:0 5px 15px #16833b20}
+@keyframes cardIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.quickActions{gap:5px;padding-left:8px;padding-right:8px}.quickActions b{font-size:10px}.quickActions small{font-size:8px}.dealCard{flex-basis:132px}.listToolbar select{max-width:125px}}
+
 </style>
 <script type="application/json" id="cfg">
 {
@@ -115,8 +130,15 @@ body{background:#f4f7f4}
 <div class="closed" id="closedBar"></div>
 <div id="productStatus" style="display:none;text-align:center;padding:8px 12px;background:#fff8df;color:#725400;font-size:12px"></div>
  <section class="promo"><div><strong id="promoTitle">Roz ka saamaan, ab ghar par!</strong><span id="promoText">Apni list se chunein aur aasani se order karein.</span></div><div class="promoIcon">🛍️</div></section>
+ <section class="quickActions" aria-label="Quick shopping actions">
+  <button type="button" id="quickDeals"><span>🏷️</span><b>Offers</b><small>Kam daam</small></button>
+  <button type="button" id="quickAll"><span>🛒</span><b>All items</b><small>Saara saamaan</small></button>
+  <button type="button" id="quickWishlist"><span>♡</span><b>Wishlist</b><small>Saved items</small></button>
+  <button type="button" id="quickOrders"><span>📦</span><b>Your orders</b><small>Track order</small></button>
+ </section>
+ <section class="dealSection" id="dealSection"><div class="dealHeading"><div><b>🔥 Deals & Savings</b><small>MRP se kam daam wale products</small></div><button type="button" id="seeAllDeals">Sab dekhein ›</button></div><div class="dealRail" id="dealRail"><div class="subtle">Offers load ho rahe hain…</div></div></section>
 <nav class="cats" id="cats"></nav>
-<main class="wrap"><div class="sectiontitle" id="listTitle">Aaj kya chahiye? 🛒</div><div class="grid" id="grid"></div><div id="empty" class="empty" hidden>Kuch nahi mila. Jo chahiye, order ke note mein likh do 🙂</div></main>
+<main class="wrap"><div class="listToolbar"><div class="sectiontitle" id="listTitle">Aaj kya chahiye? 🛒</div><select id="sortProducts" aria-label="Sort products"><option value="featured">Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="discount">Biggest discount</option></select></div><div class="grid" id="grid"></div><div id="empty" class="empty" hidden>Kuch nahi mila. Jo chahiye, order ke note mein likh do 🙂</div></main>
 <nav class="bottomnav"><button class="selected" id="navHome"><b>⌂</b>Home</button><button id="navAgain"><b>▣</b>Order Again</button><button id="navCategories"><b>▦</b>Categories</button><button id="navProfile"><b>♙</b>Profile</button></nav>
 <div class="cartbar"><div><small id="cartCount">0 items</small><strong id="cartTotal">₹0</strong></div><button id="openCart">Cart dekho →</button></div>
 <div class="modal" id="cartModal"><section class="sheet"><div class="sheethead"><h2 style="margin:0">Aapka Cart 🛒</h2><button class="close" id="closeCart">×</button></div><div id="cartLines"></div><div class="bill" id="bill"></div>
@@ -203,6 +225,7 @@ $('myOrders').onclick=openMyOrders;$('closeOrders').onclick=()=>{$('ordersPage')
 const originalHTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 let cfg=JSON.parse($('cfg').textContent), cart={},activeCat='Sab',mapLink='',badgeTaps=0;
 let currentLanguage=localStorage.getItem('sahuLanguage')||'hi';
+let dealsOnly=false;
 const translations={
  hi:{
   loginHint:'Order karne ke liye apna 10 digit mobile number daalein. OTP ki zaroorat nahi hai.',
@@ -260,11 +283,36 @@ const money=n=>'₹'+Number(n||0).toFixed(0);
 const saveCustomer=()=>{localStorage.setItem('sahuCustomer',JSON.stringify({name:$('custName').value,phone:$('custPhone').value,address:$('custAddress').value}));};
 function initCustomer(){try{let x=JSON.parse(localStorage.getItem('sahuCustomer')||'{}');$('custName').value=x.name||'';$('custPhone').value=x.phone||'';$('custAddress').value=x.address||'';}catch(e){}}
 function qty(id){return cart[id]||0}
+function renderDealRail(){
+ const rail=$('dealRail'); if(!rail)return;
+ const deals=cfg.items.map((p,i)=>({...p,_i:i})).filter(p=>!p.out&&Number(p.mrp||p.price)>Number(p.price));
+ if(!deals.length){$('dealSection').style.display='none';return;}
+ $('dealSection').style.display='block';
+ deals.sort((a,b)=>((b.mrp-b.price)/Math.max(1,b.mrp))-((a.mrp-a.price)/Math.max(1,a.mrp)));
+ rail.innerHTML='';
+ deals.slice(0,10).forEach(p=>{
+  const off=Math.round((1-p.price/Math.max(1,p.mrp))*100),card=document.createElement('article');card.className='dealCard';
+  const pic=document.createElement('div');pic.className='dealEmoji';
+  if(p.photo){const im=document.createElement('img');im.src=p.photo;im.alt=p.name;im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:9px';im.onerror=()=>{pic.textContent=p.emoji||'🛒'};pic.append(im)}else pic.textContent=p.emoji||'🛒';
+  const label=document.createElement('span');label.className='dealOff';label.textContent=off+'% OFF';
+  const name=document.createElement('b');name.textContent=p.name;
+  const price=document.createElement('div');price.className='dealPrice';price.textContent=money(p.price)+'  ';const old=document.createElement('span');old.className='mrp';old.textContent=money(p.mrp);price.append(old);
+  const add=document.createElement('button');add.textContent=qty(p._i)?'ADD MORE +':'ADD +';add.onclick=()=>change(p._i,1);
+  card.append(pic,label,name,price,add);rail.append(card);
+ });
+}
+function showDeals(){dealsOnly=true;activeCat='Sab';$('search').value='';$('listTitle').textContent='🏷️ Special offers';$('grid').scrollIntoView({behavior:'smooth',block:'start'});render();}
+$('quickDeals').onclick=showDeals;$('seeAllDeals').onclick=showDeals;
+$('quickAll').onclick=()=>{dealsOnly=false;activeCat='Sab';$('search').value='';$('listTitle').textContent='Aaj kya chahiye? 🛒';render();window.scrollTo({top:0,behavior:'smooth'});};
+$('quickWishlist').onclick=()=>{$('profilePage').classList.add('show');renderWishlist();$('profilePage').classList.remove('show');$('wishlistPage').classList.add('show')};
+$('quickOrders').onclick=openMyOrders;
+$('sortProducts').onchange=()=>render();
 function render(){
  $('shopBadge').textContent=cfg.shopName;$('deliveryTime').textContent=cfg.deliveryTime;$('areaText').textContent=cfg.deliveryArea;
  $('closedBar').style.display=cfg.isOpen?'none':'block';$('closedBar').textContent=cfg.closedMessage||'Dukaan abhi band hai.';
- $('cats').innerHTML='';['Sab',...cfg.categories].forEach(c=>{let b=document.createElement('button');b.textContent=(c==='Sab'&&currentLanguage==='en')?'All':c;b.className=activeCat===c?'active':'';b.onclick=()=>{activeCat=c;render()};$('cats').append(b)});
- let q=$('search').value.trim().toLowerCase(),shown=cfg.items.map((p,i)=>({...p,_i:i})).filter(p=>(activeCat==='Sab'||p.category===activeCat)&&(!q||p.name.toLowerCase().includes(q)));
+ $('cats').innerHTML='';['Sab',...cfg.categories].forEach(c=>{let b=document.createElement('button');b.textContent=(c==='Sab'&&currentLanguage==='en')?'All':c;b.className=activeCat===c?'active':'';b.onclick=()=>{activeCat=c;dealsOnly=false;$('listTitle').textContent='Aaj kya chahiye? 🛒';render()};$('cats').append(b)});
+ let q=$('search').value.trim().toLowerCase(),shown=cfg.items.map((p,i)=>({...p,_i:i})).filter(p=>(activeCat==='Sab'||p.category===activeCat)&&(!q||p.name.toLowerCase().includes(q))&&(!dealsOnly||(!p.out&&Number(p.mrp||p.price)>Number(p.price))));
+ const sort=$('sortProducts')?.value||'featured';if(sort==='low')shown.sort((a,b)=>a.price-b.price);else if(sort==='high')shown.sort((a,b)=>b.price-a.price);else if(sort==='discount')shown.sort((a,b)=>((b.mrp-b.price)/Math.max(1,b.mrp))-((a.mrp-a.price)/Math.max(1,a.mrp)));
  $('grid').innerHTML='';$('empty').hidden=shown.length>0;
  shown.forEach(p=>{let card=document.createElement('article');card.className='card'+(p.out?' out':'');let tile=document.createElement('div');tile.className='tile';tile.style.background=p.bg||'#eef5e9';if(p.photo){let im=document.createElement('img');im.src=p.photo;im.alt=p.name;im.onerror=()=>{im.remove();tile.textContent=p.emoji||'🛒'};tile.append(im)}else tile.textContent=p.emoji||'🛒';
  let tag=document.createElement('span');tag.className='tag';tag.textContent=cfg.deliveryTime;tile.append(tag);let heart=document.createElement('button');heart.className='wishHeart';heart.type='button';heart.textContent=wishlistItems.includes(p._i)?'♥':'♡';heart.setAttribute('aria-label','Wishlist');heart.onclick=(e)=>{e.stopPropagation();toggleWishlist(p._i)};tile.append(heart);
@@ -272,6 +320,7 @@ function render(){
  let price=document.createElement('div');price.className='price';price.textContent=money(p.price);if(p.mrp>p.price){let mrp=document.createElement('span');mrp.className='mrp';mrp.textContent=money(p.mrp);price.append(mrp)}
  let actions=document.createElement('div');actions.className='actions';if(p.out){let out=document.createElement('span');out.className='outlabel';out.textContent='Khatam';actions.append(out)}else if(qty(p._i)){let box=document.createElement('div');box.className='qty';let minus=document.createElement('button');minus.textContent='−';minus.onclick=()=>change(p._i,-1);let n=document.createElement('span');n.textContent=qty(p._i);let plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>change(p._i,1);box.append(minus,n,plus);actions.append(box)}else{let add=document.createElement('button');add.className='add';add.textContent='ADD +';add.onclick=()=>change(p._i,1);actions.append(add)}
  card.append(tile,name,unit,price,actions);$('grid').append(card)});
+ renderDealRail();
  updateCartBar();
 }
 function change(i,d){let p=cfg.items[i];if(!p||p.out)return;cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];render();if($('cartModal').classList.contains('show'))renderCart()}
