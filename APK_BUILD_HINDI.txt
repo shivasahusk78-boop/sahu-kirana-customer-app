@@ -1,0 +1,15 @@
+SAHU KIRANA CUSTOMER APK BUILD
+
+1. Is ZIP ko extract karke poora folder GitHub repository ke root mein upload/replace karein.
+2. Ensure karein ki .github/workflows/build-apk.yml file bhi repository mein ho.
+3. GitHub > Actions > Build SAHU KIRANA APK > Run workflow.
+4. Build successful hone par workflow run ke Artifacts section se SAHU-KIRANA-APK download karein.
+5. ZIP extract karke app-debug.apk install karein.
+
+Is build mein Android WebView ab aapke diye hue customer URL ko kholta hai:
+https://sahu-kirana-customer-app.netlify.app/
+
+IMPORTANT:
+- Customer login phone-number based hai; OTP nahi hai. Phone number verify nahi hota, isliye sensitive order history ko sirf phone number se expose karna unsafe hai.
+- Existing project README ke mutabik online payment gateway abhi integrated nahi hai; online-payment option ko real payment samajhkar use na karein. COD available hai.
+- Real production launch se pehle Supabase SQL/setup, Row Level Security, payment gateway server-side verification, order policies, delivery/tax/refund rules aur end-to-end testing zaroori hain.
