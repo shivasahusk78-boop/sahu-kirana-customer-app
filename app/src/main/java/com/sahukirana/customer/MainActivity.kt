@@ -2,6 +2,7 @@ package com.sahukirana.customer
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.os.Build
 import android.os.Bundle
 import android.Manifest
 import android.content.Intent
@@ -17,11 +18,13 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
 
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
+    private lateinit var rootLayout: FrameLayout
     private var splashView: FrameLayout? = null
 
     private var fileCallback: ValueCallback<Array<Uri>>? = null
@@ -35,8 +38,12 @@ class MainActivity : Activity() {
         private const val WEB_PERMISSION_REQUEST = 103
         private const val NOTIFICATION_REQUEST = 104
 
+        // The exact live Netlify site used by the customer app.
         private const val APP_URL =
-            "https://sahu-kirana-customer-app.netlify.app/"
+            "https://sahu-kirana-customer-app-1a61.netlify.app/"
+
+        private const val APP_HOST =
+            "sahu-kirana-customer-app-1a61.netlify.app"
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -46,34 +53,45 @@ class MainActivity : Activity() {
         window.statusBarColor = Color.rgb(7, 92, 42)
         window.navigationBarColor = Color.rgb(7, 92, 42)
 
-        val root = FrameLayout(this)
+        rootLayout = FrameLayout(this)
 
-        root.setOnApplyWindowInsetsListener { view, insets ->
+        rootLayout.setOnApplyWindowInsetsListener { view, insets ->
             val top: Int
             val bottom: Int
 
-            if (android.os.Build.VERSION.SDK_INT >= 30) {
+            if (Build.VERSION.SDK_INT >= 30) {
                 val bars = insets.getInsets(WindowInsets.Type.systemBars())
                 top = bars.top
                 bottom = bars.bottom
             } else {
-                top = insets.systemWindowInsetTop
-                bottom = insets.systemWindowInsetBottom
+                @Suppress("DEPRECATION")
+                run {
+                    top = insets.systemWindowInsetTop
+                    bottom = insets.systemWindowInsetBottom
+                }
             }
 
             view.setPadding(0, top, 0, bottom)
             insets
         }
 
-        webView = WebView(this)
-        webView.alpha = 0f
+        webView = WebView(this).apply {
+            alpha = 0f
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+        }
 
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             databaseEnabled = true
             setGeolocationEnabled(true)
-            cacheMode = WebSettings.LOAD_DEFAULT
+
+            // Always request the current site content rather than relying on
+            // an old WebView cache after a Netlify deployment.
+            cacheMode = WebSettings.LOAD_NO_CACHE
+
             setSupportZoom(false)
             builtInZoomControls = false
             displayZoomControls = false
@@ -82,32 +100,36 @@ class MainActivity : Activity() {
             loadWithOverviewMode = false
             javaScriptCanOpenWindowsAutomatically = true
             setSupportMultipleWindows(false)
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
 
-        webView.isVerticalScrollBarEnabled = false
-        webView.isHorizontalScrollBarEnabled = false
-
         webView.webViewClient = object : WebViewClient() {
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): Boolean {
+                val uri = request?.url ?: return false
+
+                // Keep the app's own Netlify site inside the app.
+                if (uri.scheme == "https" && uri.host == APP_HOST) {
+                    return false
+                }
+
+                // Open external links in the phone browser.
+                return try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    true
+                } catch (_: Exception) {
+                    true
+                }
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
 
-                webView.evaluateJavascript(
-                    """
-                    (function() {
-                        var meta = document.querySelector('meta[name="viewport"]');
-                        if (!meta) {
-                            meta = document.createElement('meta');
-                            meta.name = 'viewport';
-                            document.head.appendChild(meta);
-                        }
-                        meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
-                        document.documentElement.style.width = '100%';
-                        document.documentElement.style.overflowX = 'hidden';
-                    })();
-                    """.trimIndent(),
-                    null
-                )
-
+                // Do not force a viewport override here. The website's own
+                // responsive viewport should control its layout.
                 showStoreAfterSplash()
             }
 
@@ -117,30 +139,51 @@ class MainActivity : Activity() {
                 error: WebResourceError?
             ) {
                 super.onReceivedError(view, request, error)
-                if (request?.isForMainFrame == true) showStoreAfterSplash()
+                if (request?.isForMainFrame == true) {
+                    showStoreAfterSplash()
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Internet connection check karke app dobara kholen.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+            override fun onReceivedHttpError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                errorResponse: WebResourceResponse?
+            ) {
+                super.onReceivedHttpError(view, request, errorResponse)
             }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
+
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progress.progress = newProgress
-                progress.visibility = if (newProgress >= 100) View.GONE else View.VISIBLE
+                progress.visibility =
+                    if (newProgress >= 100) View.GONE else View.VISIBLE
             }
 
-            // LOCATION PERMISSION
+            // Website location permission.
             override fun onGeolocationPermissionsShowPrompt(
                 origin: String?,
                 callback: GeolocationPermissions.Callback?
             ) {
-                if (origin == null || !origin.startsWith("https://sahu-kirana-customer-app.netlify.app")) {
+                if (origin == null || !isAllowedAppOrigin(origin)) {
                     callback?.invoke(origin, false, false)
                     return
                 }
 
-                val fine = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                val coarse = checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                val fineGranted =
+                    checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+                        PackageManager.PERMISSION_GRANTED
+                val coarseGranted =
+                    checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                        PackageManager.PERMISSION_GRANTED
 
-                if (fine || coarse) {
+                if (fineGranted || coarseGranted) {
                     callback?.invoke(origin, true, false)
                 } else {
                     geoCallback = callback
@@ -155,20 +198,26 @@ class MainActivity : Activity() {
                 }
             }
 
-            // CAMERA AND MICROPHONE
+            // Website camera and microphone permissions.
             override fun onPermissionRequest(request: PermissionRequest?) {
                 if (request == null) return
+
                 runOnUiThread {
-                    if (request.origin.host != "sahu-kirana-customer-app.netlify.app") {
+                    if (!isAllowedAppOrigin(request.origin.toString())) {
                         request.deny()
                         return@runOnUiThread
                     }
 
-                    val permissions = mutableListOf<String>()
+                    val androidPermissions = mutableListOf<String>()
+
                     for (resource in request.resources) {
                         when (resource) {
-                            PermissionRequest.RESOURCE_VIDEO_CAPTURE -> permissions.add(Manifest.permission.CAMERA)
-                            PermissionRequest.RESOURCE_AUDIO_CAPTURE -> permissions.add(Manifest.permission.RECORD_AUDIO)
+                            PermissionRequest.RESOURCE_VIDEO_CAPTURE ->
+                                androidPermissions.add(Manifest.permission.CAMERA)
+
+                            PermissionRequest.RESOURCE_AUDIO_CAPTURE ->
+                                androidPermissions.add(Manifest.permission.RECORD_AUDIO)
+
                             else -> {
                                 request.deny()
                                 return@runOnUiThread
@@ -176,19 +225,23 @@ class MainActivity : Activity() {
                         }
                     }
 
-                    val needed = permissions.distinct().filter {
+                    val needed = androidPermissions.distinct().filter {
                         checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
                     }
+
                     if (needed.isEmpty()) {
                         request.grant(request.resources)
                     } else {
                         pendingWebPermission = request
-                        requestPermissions(needed.toTypedArray(), WEB_PERMISSION_REQUEST)
+                        requestPermissions(
+                            needed.toTypedArray(),
+                            WEB_PERMISSION_REQUEST
+                        )
                     }
                 }
             }
 
-            // FILE AND PHOTO UPLOAD
+            // File, document and photo upload picker.
             override fun onShowFileChooser(
                 view: WebView?,
                 callback: ValueCallback<Array<Uri>>?,
@@ -196,18 +249,28 @@ class MainActivity : Activity() {
             ): Boolean {
                 fileCallback?.onReceiveValue(null)
                 fileCallback = callback
-                val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                    putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+
+                val chooserIntent = try {
+                    params?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    }
+                } catch (_: Exception) {
+                    Intent(Intent.ACTION_GET_CONTENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    }
                 }
+
                 return try {
                     startActivityForResult(
-                        Intent.createChooser(intent, "Select File or Photo"),
+                        Intent.createChooser(chooserIntent, "Select File or Photo"),
                         FILE_REQUEST
                     )
                     true
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     fileCallback?.onReceiveValue(null)
                     fileCallback = null
                     false
@@ -215,31 +278,53 @@ class MainActivity : Activity() {
             }
         }
 
-        progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
-        progress.max = 100
-        progress.progress = 0
+        progress = ProgressBar(
+            this,
+            null,
+            android.R.attr.progressBarStyleHorizontal
+        ).apply {
+            max = 100
+            progress = 0
+        }
 
-        root.addView(
+        rootLayout.addView(
             webView,
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
         )
-        root.addView(
+
+        rootLayout.addView(
             progress,
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
-                dp(3)
+                dp(3),
+                Gravity.TOP
             )
         )
 
-        showBrandSplash(root)
-        setContentView(root)
-        root.requestApplyInsets()
+        showBrandSplash(rootLayout)
+        setContentView(rootLayout)
+        rootLayout.requestApplyInsets()
 
-        webView.loadUrl(APP_URL)
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState)
+        }
+        if (webView.url.isNullOrEmpty()) {
+            webView.loadUrl(APP_URL)
+        }
+
         requestNotificationPermission()
+    }
+
+    private fun isAllowedAppOrigin(origin: String): Boolean {
+        return try {
+            val uri = Uri.parse(origin)
+            uri.scheme == "https" && uri.host == APP_HOST
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun showBrandSplash(root: FrameLayout) {
@@ -273,8 +358,9 @@ class MainActivity : Activity() {
         val titleParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        titleParams.topMargin = dp(14)
+        ).apply {
+            topMargin = dp(14)
+        }
         content.addView(title, titleParams)
 
         val tagline = TextView(this).apply {
@@ -287,8 +373,9 @@ class MainActivity : Activity() {
         val taglineParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        taglineParams.topMargin = dp(7)
+        ).apply {
+            topMargin = dp(7)
+        }
         content.addView(tagline, taglineParams)
 
         overlay.addView(
@@ -299,6 +386,7 @@ class MainActivity : Activity() {
                 Gravity.CENTER
             )
         )
+
         root.addView(
             overlay,
             FrameLayout.LayoutParams(
@@ -308,9 +396,12 @@ class MainActivity : Activity() {
         )
         splashView = overlay
 
-        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(650).start()
-        title.animate().alpha(1f).setStartDelay(250).setDuration(550).start()
-        tagline.animate().alpha(1f).setStartDelay(450).setDuration(550).start()
+        logo.animate().alpha(1f).scaleX(1f).scaleY(1f)
+            .setDuration(650).start()
+        title.animate().alpha(1f).setStartDelay(250)
+            .setDuration(550).start()
+        tagline.animate().alpha(1f).setStartDelay(450)
+            .setDuration(550).start()
     }
 
     private fun showStoreAfterSplash() {
@@ -318,6 +409,7 @@ class MainActivity : Activity() {
             webView.animate().alpha(1f).setDuration(250).start()
             return
         }
+
         splashView = null
         webView.animate().alpha(1f).setDuration(350).start()
         overlay.animate().alpha(0f).setDuration(350).withEndAction {
@@ -325,54 +417,71 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    // NOTIFICATION PERMISSION
     private fun requestNotificationPermission() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(
-                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                    NOTIFICATION_REQUEST
-                )
-            }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                NOTIFICATION_REQUEST
+            )
         }
     }
 
-    // HANDLE ALL PERMISSION RESULTS
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
         when (requestCode) {
             GEO_REQUEST -> {
-                val granted = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
+                val granted =
+                    grantResults.any { it == PackageManager.PERMISSION_GRANTED }
                 geoCallback?.invoke(geoOrigin, granted, false)
                 geoCallback = null
                 geoOrigin = null
             }
+
             WEB_PERMISSION_REQUEST -> {
                 val request = pendingWebPermission
                 pendingWebPermission = null
+
                 if (request != null) {
                     val allGranted =
                         permissions.isNotEmpty() &&
                         grantResults.size == permissions.size &&
-                        grantResults.all { it == PackageManager.PERMISSION_GRANTED }
-                    if (allGranted) request.grant(request.resources) else request.deny()
+                        grantResults.all {
+                            it == PackageManager.PERMISSION_GRANTED
+                        }
+
+                    if (allGranted) {
+                        request.grant(request.resources)
+                    } else {
+                        request.deny()
+                    }
                 }
             }
         }
     }
 
-    // FILE PICKER RESULT
     @Deprecated("Deprecated in Android")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
         super.onActivityResult(requestCode, resultCode, data)
+
         if (requestCode == FILE_REQUEST) {
             val result = if (resultCode == Activity.RESULT_OK) {
                 WebChromeClient.FileChooserParams.parseResult(resultCode, data)
-            } else null
+            } else {
+                null
+            }
+
             fileCallback?.onReceiveValue(result)
             fileCallback = null
         }
@@ -390,12 +499,31 @@ class MainActivity : Activity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        if (::webView.isInitialized) {
+            webView.saveState(outState)
+        }
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onDestroy() {
         fileCallback?.onReceiveValue(null)
         fileCallback = null
+
         pendingWebPermission?.deny()
         pendingWebPermission = null
-        if (::webView.isInitialized) webView.destroy()
+
+        geoCallback?.invoke(geoOrigin, false, false)
+        geoCallback = null
+        geoOrigin = null
+
+        if (::webView.isInitialized) {
+            webView.stopLoading()
+            webView.webChromeClient = null
+            webView.webViewClient = WebViewClient()
+            webView.destroy()
+        }
+
         super.onDestroy()
     }
 }
