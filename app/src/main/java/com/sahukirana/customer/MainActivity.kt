@@ -69,7 +69,7 @@ class MainActivity : Activity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             databaseEnabled = true
-            geolocationEnabled = true
+            setGeolocationEnabled(true)
 
             cacheMode = WebSettings.LOAD_DEFAULT
 
