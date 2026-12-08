@@ -38,12 +38,12 @@ class MainActivity : Activity() {
         private const val WEB_PERMISSION_REQUEST = 103
         private const val NOTIFICATION_REQUEST = 104
 
-        // The exact live Netlify site used by the customer app.
+        // Current live Netlify site for the Sahu Kirana customer app.
         private const val APP_URL =
-            "https://sahu-kirana-customer-app-1a61.netlify.app/"
+            "https://grand-strudel-f43c50.netlify.app/"
 
         private const val APP_HOST =
-            "sahu-kirana-customer-app-1a61.netlify.app"
+            "grand-strudel-f43c50.netlify.app"
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -88,8 +88,7 @@ class MainActivity : Activity() {
             databaseEnabled = true
             setGeolocationEnabled(true)
 
-            // Always request the current site content rather than relying on
-            // an old WebView cache after a Netlify deployment.
+            // Fetch the latest deployed website instead of using stale cached pages.
             cacheMode = WebSettings.LOAD_NO_CACHE
 
             setSupportZoom(false)
@@ -111,12 +110,12 @@ class MainActivity : Activity() {
             ): Boolean {
                 val uri = request?.url ?: return false
 
-                // Keep the app's own Netlify site inside the app.
+                // Keep the current Sahu Kirana Netlify website inside the app.
                 if (uri.scheme == "https" && uri.host == APP_HOST) {
                     return false
                 }
 
-                // Open external links in the phone browser.
+                // Open links outside the app in the phone's browser or relevant app.
                 return try {
                     startActivity(Intent(Intent.ACTION_VIEW, uri))
                     true
@@ -127,9 +126,6 @@ class MainActivity : Activity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
-
-                // Do not force a viewport override here. The website's own
-                // responsive viewport should control its layout.
                 showStoreAfterSplash()
             }
 
@@ -139,6 +135,7 @@ class MainActivity : Activity() {
                 error: WebResourceError?
             ) {
                 super.onReceivedError(view, request, error)
+
                 if (request?.isForMainFrame == true) {
                     showStoreAfterSplash()
                     Toast.makeText(
@@ -308,12 +305,10 @@ class MainActivity : Activity() {
         setContentView(rootLayout)
         rootLayout.requestApplyInsets()
 
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState)
-        }
-        if (webView.url.isNullOrEmpty()) {
-            webView.loadUrl(APP_URL)
-        }
+        // Always open the current Netlify URL. This prevents Android from
+        // restoring the old, broken Netlify address from a previous session.
+        webView.clearHistory()
+        webView.loadUrl(APP_URL)
 
         requestNotificationPermission()
     }
