@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16833b">
+<meta name="theme-color" content="#f7c843">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -57,6 +57,7 @@ body{background:#f4f7f4}
 @media(max-width:360px){.badge{font-size:11px}.delivery strong{font-size:20px}.lang{padding:6px;font-size:11px}}
 @media print{#printPoster{display:block!important}}
 
+.couponBox input:focus{outline:2px solid #16833b55;border-color:#16833b}#couponStatus{margin:-5px 0 8px;font-weight:700}.couponApplied{color:#16833b}.couponError{color:#b71c1c}
 .orderCard{background:#fff;border:1px solid #e5ece5;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #00000008}.orderTop{display:flex;justify-content:space-between;gap:8px;align-items:center}.orderStatus{background:#fff3c4;color:#6d5100;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:900}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.step{font-size:11px;color:#778078;padding:8px;border-radius:9px;background:#f3f6f2}.step.done{background:#e6f5e8;color:#12652f;font-weight:800}.orderItems{font-size:12px;color:#47534a;line-height:1.6;margin:8px 0}.orderActions{display:flex;gap:8px;flex-wrap:wrap}.orderActions a,.orderActions button{font-size:12px;text-decoration:none}
 
 .wishHeart{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;color:#16833b;font-size:19px;box-shadow:0 1px 5px #0002;z-index:2}
@@ -75,6 +76,57 @@ body{background:#f4f7f4}
 .card{transition:transform .16s ease,box-shadow .16s ease;animation:cardIn .22s ease both}.card:active{box-shadow:0 5px 15px #16833b20}
 @keyframes cardIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:360px){.quickActions{gap:5px;padding-left:8px;padding-right:8px}.quickActions b{font-size:10px}.quickActions small{font-size:8px}.dealCard{flex-basis:132px}.listToolbar select{max-width:125px}}
+
+
+/* SAHU KIRANA — fast-commerce visual refresh */
+:root{--green:#087b3d;--dark:#075a30;--yellow:#f8ca45;--cream:#fffdf5;--muted:#737b76;--line:#e9ece8}
+html{scroll-behavior:smooth}body{background:#f6f7f5;color:#202722;padding-bottom:112px}
+.head{background:#f8ca45;color:#20251f;padding:calc(10px + env(safe-area-inset-top)) 14px 13px;box-shadow:0 2px 9px #00000012}
+.top{align-items:flex-start;min-height:54px}
+.delivery:before{content:'SAHU KIRANA';display:block;font-size:15px;line-height:1.15;font-weight:950;letter-spacing:.2px;color:#14251a;margin-bottom:4px}
+.delivery small{font-size:10px;letter-spacing:.8px;color:#344137;opacity:1;font-weight:750}
+.delivery strong{font-size:23px;color:#14251a;font-weight:950}
+.headtools{display:flex;align-items:center;gap:6px}
+#languageSelect{background:#fff8df!important;color:#263329;border:1px solid #e7d28a;border-radius:9px;padding:6px 7px;font-size:11px}
+#logoutBtn{display:none}
+.badge{background:#fff;color:#1d2b21;border:1px solid #e7d28a;border-radius:9px;padding:8px 10px;font-size:11px;max-width:150px;box-shadow:0 2px 5px #7c5c0015}
+.locationRow{margin:5px 0 10px;gap:7px}
+.area{color:#253329!important;font-weight:750;font-size:12px;line-height:1.35}
+.headIcon{background:#fff;color:#087b3d;border:1px solid #ead68f;width:35px;height:35px}
+#profileOpen2{display:none}
+.search{border-radius:12px;background:#fff;color:#1e2821;padding:14px 15px;border:1px solid #e9e7dc;box-shadow:0 3px 10px #6b570015;font-size:14px}
+.search::placeholder{color:#7d8580}
+.promo{margin:11px 12px 7px;border-radius:16px;padding:17px 16px;background:linear-gradient(115deg,#087b3d 0%,#075d30 100%);color:#fff;min-height:105px;box-shadow:0 5px 14px #087b3d20}
+.promo strong{font-size:18px;font-weight:900;color:#fff}.promo span{color:#e5f4e9;font-size:12px}.promoIcon{width:60px;height:60px;border-radius:17px;background:#f8ca45;color:#173321;display:grid;place-items:center;font-size:34px;flex-shrink:0}
+.quickActions{gap:8px;padding:9px 12px 8px;background:#fff}
+.quickActions button{background:#fff;border:1px solid #e9ece8;border-radius:13px;min-height:88px;padding:11px 3px;box-shadow:0 2px 6px #00000008;color:#203d2b}
+.quickActions span{font-size:25px}.quickActions b{font-size:11px;font-weight:850}.quickActions small{font-size:9px;color:#818983}
+.dealSection{background:#fff;margin-top:7px;padding:13px 12px 7px}
+.dealHeading b{font-size:17px;font-weight:950}.dealHeading small{font-size:11px}
+.dealHeading button{background:#fff1b9;color:#604900;border:1px solid #f0df9f;padding:8px 11px}
+.dealCard{flex-basis:148px;background:#fff;border:1px solid #e9ece8;border-radius:14px;box-shadow:0 2px 7px #00000008;padding:8px}
+.dealCard .dealEmoji{height:75px;background:#f5f7f2;font-size:37px}
+.dealCard button{background:#087b3d;border-radius:9px;padding:8px;font-size:11px}
+.cats{top:0;background:#fff;padding:10px 12px;border-top:1px solid #f0f1ee;border-bottom:1px solid #ecefeb;gap:8px}
+.cats button{background:#f7f8f6;border:1px solid #e8ece8;color:#38443b;border-radius:20px;padding:9px 14px;font-size:11px}
+.cats button.active{background:#087b3d;color:#fff;border-color:#087b3d}
+.wrap{padding:13px 12px}
+.listToolbar{margin:4px 2px 11px}.sectiontitle{font-size:18px;font-weight:950;color:#202a23}
+.listToolbar select{font-size:11px;border-radius:9px;padding:8px;background:#fff}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#fff;border:1px solid #e9ece8;border-radius:14px;padding:9px;box-shadow:0 2px 8px #00000008}
+.tile{height:132px;border-radius:11px;background:#f5f7f3!important}
+.pname{font-size:13px;font-weight:850;color:#252d27;min-height:32px}.unit{font-size:11px;color:#777f79}.price{font-size:16px;color:#202a23;font-weight:950}
+.add{background:#fff!important;border:1px solid #087b3d!important;color:#087b3d;border-radius:9px;font-weight:950;padding:7px 14px}
+.qty{background:#087b3d;color:#fff;border-radius:9px}.qty button{background:#fff;color:#087b3d}
+.wishHeart{border:1px solid #edf0eb;color:#087b3d}
+.cartbar{background:#087b3d;left:12px;right:12px;bottom:66px;border-radius:13px;padding:10px 13px;box-shadow:0 5px 18px #0003}
+.cartbar button{background:#f8ca45;color:#20251f;border-radius:9px;font-weight:950}
+.bottomnav{background:#fff;border-top:1px solid #e8ece8;box-shadow:0 -2px 10px #00000008;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.bottomnav button{font-size:10px;color:#6c756e}.bottomnav b{font-size:21px}.bottomnav .selected{color:#087b3d}
+.sheet{border-radius:20px 20px 0 0}.send{background:#087b3d}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{height:150px}.head,.promo,.quickActions,.dealSection,.cats,.wrap{max-width:900px;margin-left:auto;margin-right:auto}}
+@media(max-width:360px){.delivery:before{font-size:13px}.badge{max-width:120px}.tile{height:116px}}
 
 </style>
 <script type="application/json" id="cfg">
@@ -141,7 +193,12 @@ body{background:#f4f7f4}
 <main class="wrap"><div class="listToolbar"><div class="sectiontitle" id="listTitle">Aaj kya chahiye? 🛒</div><select id="sortProducts" aria-label="Sort products"><option value="featured">Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="discount">Biggest discount</option></select></div><div class="grid" id="grid"></div><div id="empty" class="empty" hidden>Kuch nahi mila. Jo chahiye, order ke note mein likh do 🙂</div></main>
 <nav class="bottomnav"><button class="selected" id="navHome"><b>⌂</b>Home</button><button id="navAgain"><b>▣</b>Order Again</button><button id="navCategories"><b>▦</b>Categories</button><button id="navProfile"><b>♙</b>Profile</button></nav>
 <div class="cartbar"><div><small id="cartCount">0 items</small><strong id="cartTotal">₹0</strong></div><button id="openCart">Cart dekho →</button></div>
-<div class="modal" id="cartModal"><section class="sheet"><div class="sheethead"><h2 style="margin:0">Aapka Cart 🛒</h2><button class="close" id="closeCart">×</button></div><div id="cartLines"></div><div class="bill" id="bill"></div>
+<div class="modal" id="cartModal"><section class="sheet"><div class="sheethead"><h2 style="margin:0">Aapka Cart 🛒</h2><button class="close" id="closeCart">×</button></div><div id="cartLines"></div>
+<div class="couponBox" style="display:flex;gap:8px;margin:12px 0">
+ <input id="couponInput" placeholder="Coupon code (SAHU10)" style="flex:1;min-width:0;border:1px solid #dce5dc;border-radius:9px;padding:11px;text-transform:uppercase">
+ <button type="button" class="btn primary" id="applyCoupon">Apply</button>
+</div><div id="couponStatus" class="subtle" aria-live="polite"></div>
+<div class="bill" id="bill"></div>
 <div class="formgrid">
  <label>Aapka naam *<input id="custName" placeholder="Naam likhein" required></label>
  <label>Mobile number<input id="custPhone" inputmode="numeric" readonly placeholder="Login ke baad yahan aayega"></label>
@@ -223,7 +280,18 @@ async function loadMyOrders(){let phone=$('custPhone').value.replace(/\D/g,'');i
 function openMyOrders(){$('profilePage').classList.remove('show');$('ordersPage').classList.add('show');loadMyOrders();clearInterval(ordersPoll);ordersPoll=setInterval(()=>{if($('ordersPage').classList.contains('show'))loadMyOrders()},20000)}
 $('myOrders').onclick=openMyOrders;$('closeOrders').onclick=()=>{$('ordersPage').classList.remove('show');clearInterval(ordersPoll)};$('refreshOrders').onclick=loadMyOrders;$('myWallet').onclick=()=>alert('Wallet balance abhi configure nahi hai. Payment gateway connect hone ke baad wallet enable hoga.');$('navHome').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('navCategories').onclick=()=>{$('cats').scrollIntoView({behavior:'smooth'});};$('navAgain').onclick=()=>$('repeatOrder').click();
 const originalHTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-let cfg=JSON.parse($('cfg').textContent), cart={},activeCat='Sab',mapLink='',badgeTaps=0;
+let cfg=JSON.parse($('cfg').textContent), cart=JSON.parse(localStorage.getItem('sahuCart')||'{}'),activeCat='Sab',mapLink='',badgeTaps=0;
+let couponCode=localStorage.getItem('sahuCouponCode')||'',couponDiscount=0;
+const saveCart=()=>localStorage.setItem('sahuCart',JSON.stringify(cart));
+function applyCoupon(){
+ const code=$('couponInput').value.trim().toUpperCase(),status=$('couponStatus'),subtotal=Object.entries(cart).reduce((sum,[i,q])=>sum+(cfg.items[+i]?Number(cfg.items[+i].price)*q:0),0);
+ if(code==='SAHU10'&&subtotal>=199){couponCode=code;couponDiscount=Math.min(50,Math.round(subtotal*.10));localStorage.setItem('sahuCouponCode',couponCode);status.className='subtle couponApplied';status.textContent='✓ SAHU10 applied: ₹'+couponDiscount+' discount';}
+ else{couponCode='';couponDiscount=0;localStorage.removeItem('sahuCouponCode');status.className='subtle couponError';status.textContent=code==='SAHU10'?'SAHU10 ke liye items total kam se kam ₹199 hona chahiye.':'Invalid coupon. SAHU10 try karein (minimum cart ₹199).';}
+ renderCart();
+}
+$('applyCoupon').onclick=applyCoupon;
+$('couponInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCoupon();}});
+
 let currentLanguage=localStorage.getItem('sahuLanguage')||'hi';
 let dealsOnly=false;
 const translations={
@@ -323,11 +391,16 @@ function render(){
  renderDealRail();
  updateCartBar();
 }
-function change(i,d){let p=cfg.items[i];if(!p||p.out)return;cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];render();if($('cartModal').classList.contains('show'))renderCart()}
-function totals(){let items=0,mrp=0,count=0;Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(p){items+=p.price*q;mrp+=(p.mrp||p.price)*q;count+=q}});if(count===0)return{items:0,mrp:0,savings:0,delivery:0,smallCart:0,handling:0,total:0,count:0,more:200};let below200=items<200;let delivery=below200?Number(cfg.deliveryCharge||10):0;let smallCart=below200?Number(cfg.smallCartCharge||10):0;let handling=Number(cfg.handlingCharge||3);return{items,mrp,savings:Math.max(0,mrp-items),delivery,smallCart,handling,total:items+delivery+smallCart+handling,count,more:Math.max(0,200-items)}}
+function applyCouponAfterCartChange(){
+ const subtotal=Object.entries(cart).reduce((sum,[i,q])=>sum+(cfg.items[+i]?Number(cfg.items[+i].price)*q:0),0);
+ if(couponCode==='SAHU10'&&subtotal>=199){couponDiscount=Math.min(50,Math.round(subtotal*.10));}
+ else{couponCode='';couponDiscount=0;localStorage.removeItem('sahuCouponCode');if($('couponStatus')){$('couponStatus').className='subtle couponError';$('couponStatus').textContent='Cart amount kam hone se coupon remove ho gaya.';}}
+}
+function change(i,d){let p=cfg.items[i];if(!p||p.out)return;cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];saveCart();if(couponCode)applyCouponAfterCartChange();render();if($('cartModal').classList.contains('show'))renderCart()}
+function totals(){let items=0,mrp=0,count=0;Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(p){items+=p.price*q;mrp+=(p.mrp||p.price)*q;count+=q}});if(count===0)return{items:0,mrp:0,savings:0,delivery:0,smallCart:0,handling:0,total:0,count:0,more:200};let below200=items<200;let delivery=below200?Number(cfg.deliveryCharge||10):0;let smallCart=below200?Number(cfg.smallCartCharge||10):0;let handling=Number(cfg.handlingCharge||3);return{items,mrp,savings:Math.max(0,mrp-items),delivery,smallCart,handling,couponDiscount:Math.min(couponDiscount,items),total:Math.max(0,items+delivery+smallCart+handling-Math.min(couponDiscount,items)),count,more:Math.max(0,200-items)}}
 function updateCartBar(){let t=totals();$('cartCount').textContent=t.count+' items';$('cartTotal').textContent=money(t.total);$('openCart').textContent=t.count?'Cart dekho →':'Cart dekho'}
-function renderCart(){let t=totals();$('cartModal').querySelector('h2').textContent=translations[currentLanguage].cartTitle;$('cartLines').innerHTML='';Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(!p)return;let row=document.createElement('div');row.className='cartline';let title=document.createElement('div');title.innerHTML='';let b=document.createElement('b');b.textContent=p.name;let small=document.createElement('div');small.className='subtle';small.textContent=p.unit+' · '+money(p.price);title.append(b,small);let controls=document.createElement('div');controls.className='qty';let m=document.createElement('button');m.textContent='−';m.onclick=()=>change(+i,-1);let n=document.createElement('span');n.textContent=q;let a=document.createElement('button');a.textContent='+';a.onclick=()=>change(+i,1);controls.append(m,n,a);let amount=document.createElement('b');amount.textContent=money(p.price*q);row.append(title,controls,amount);$('cartLines').append(row)});
- $('bill').innerHTML=`<div class="billrow"><span>Items total</span><b>${money(t.items)}</b></div><div class="billrow"><span>MRP se bachat</span><b style="color:#16833b">− ${money(t.savings)}</b></div><div class="billrow"><span>Delivery charge ${t.items<200?'(₹200 se kam)':'(₹200 ya zyada)'}</span><b>${t.delivery?money(t.delivery):'FREE'}</b></div>${t.smallCart?`<div class="billrow"><span>Small cart charge</span><b>${money(t.smallCart)}</b></div>`:''}${t.count?`<div class="billrow"><span>Handling charge</span><b>${money(t.handling)}</b></div>`:''}${t.more?`<div class="hint">${money(t.more)} aur jodein, delivery aur small cart charge bach jayega.</div>`:''}<div class="billrow grand"><span>Grand total</span><span>${money(t.total)}</span></div>`;
+function renderCart(){let t=totals();if($('couponInput'))$('couponInput').value=couponCode;if($('couponStatus')&&couponCode){$('couponStatus').className='subtle couponApplied';$('couponStatus').textContent='✓ SAHU10 applied: ₹'+t.couponDiscount+' discount';}$('cartModal').querySelector('h2').textContent=translations[currentLanguage].cartTitle;$('cartLines').innerHTML='';Object.entries(cart).forEach(([i,q])=>{let p=cfg.items[+i];if(!p)return;let row=document.createElement('div');row.className='cartline';let title=document.createElement('div');title.innerHTML='';let b=document.createElement('b');b.textContent=p.name;let small=document.createElement('div');small.className='subtle';small.textContent=p.unit+' · '+money(p.price);title.append(b,small);let controls=document.createElement('div');controls.className='qty';let m=document.createElement('button');m.textContent='−';m.onclick=()=>change(+i,-1);let n=document.createElement('span');n.textContent=q;let a=document.createElement('button');a.textContent='+';a.onclick=()=>change(+i,1);controls.append(m,n,a);let amount=document.createElement('b');amount.textContent=money(p.price*q);row.append(title,controls,amount);$('cartLines').append(row)});
+ $('bill').innerHTML=`<div class="billrow"><span>Items total</span><b>${money(t.items)}</b></div><div class="billrow"><span>MRP se bachat</span><b style="color:#16833b">− ${money(t.savings)}</b></div><div class="billrow"><span>Delivery charge ${t.items<200?'(₹200 se kam)':'(₹200 ya zyada)'}</span><b>${t.delivery?money(t.delivery):'FREE'}</b></div>${t.smallCart?`<div class="billrow"><span>Small cart charge</span><b>${money(t.smallCart)}</b></div>`:''}${t.count?`<div class="billrow"><span>Handling charge</span><b>${money(t.handling)}</b></div>`:''}${t.couponDiscount?`<div class="billrow"><span>Coupon (${esc(couponCode)})</span><b style="color:#16833b">− ${money(t.couponDiscount)}</b></div>`:''}${t.more?`<div class="hint">${money(t.more)} aur jodein, delivery aur small cart charge bach jayega.</div>`:''}<div class="billrow grand"><span>Grand total</span><span>${money(t.total)}</span></div>`;
  $('sendOrder').disabled=(!t.count||t.items<cfg.minimumOrder||!cfg.isOpen);
  $('sendOrder').textContent=!cfg.isOpen?'Dukaan band hai':t.items<cfg.minimumOrder?`Minimum order ${money(cfg.minimumOrder)} hai`:'Order place karein';
 }
@@ -373,7 +446,7 @@ $('sendOrder').onclick=async()=>{
  if(!Object.keys(cart).length){alert('Cart khaali hai.');return}
  const btn=$('sendOrder');btn.disabled=true;btn.textContent='Order bheja ja raha hai...';
  const items=Object.entries(cart).map(([i,q])=>{let p=cfg.items[+i];return {product_name:p.name,unit:p.unit,quantity:q,unit_price:p.price,line_total:p.price*q}});
- const paymentMethod=$('payment').value;const payload={customer_name:name,customer_phone:phone,delivery_address:address,items,items_total:t.items,delivery_charge:t.delivery,small_cart_charge:t.smallCart,handling_charge:t.handling,total_amount:t.total,payment_method:paymentMethod,payment_status:paymentMethod==='Online Payment'?'Pending':'Cash on Delivery',customer_note:$('note').value.trim(),customer_location:mapLink||null,status:'available'};
+ const paymentMethod=$('payment').value;const payload={customer_name:name,customer_phone:phone,delivery_address:address,items,items_total:t.items,delivery_charge:t.delivery,small_cart_charge:t.smallCart,handling_charge:t.handling,coupon_code:couponCode||null,coupon_discount:t.couponDiscount,total_amount:t.total,payment_method:paymentMethod,payment_status:paymentMethod==='Online Payment'?'Pending':'Cash on Delivery',customer_note:$('note').value.trim(),customer_location:mapLink||null,status:'available'};
  try{
   // Guest customer orders are inserted with the public Supabase client.
   // Do not request a returned row: anonymous customers may have INSERT but not SELECT permission.
@@ -381,7 +454,7 @@ $('sendOrder').onclick=async()=>{
   if(insertError)throw new Error(insertError.message+' (Supabase orders INSERT grant/RLS policy check karein)');
   const orderId='Submitted';
   localStorage.setItem('sahuLastOrder',JSON.stringify({cart:{...cart},customer:{name,phone,address},note:$('note').value,payment:$('payment').value}));saveCustomer();
-  cart={};render();$('cartModal').classList.remove('show');
+  cart={};saveCart();couponCode='';couponDiscount=0;localStorage.removeItem('sahuCouponCode');$('couponInput').value='';$('couponStatus').textContent='';render();$('cartModal').classList.remove('show');
   alert('🎉 Order place ho gaya!\nOrder ID: '+orderId+'\nPayment: '+paymentMethod+(paymentMethod==='Online Payment'?' (Payment Pending - online gateway abhi connect nahi hai)':'')+'\nStore aapka order confirm karega.');
  }catch(err){console.error(err);alert('Order save nahi hua: '+err.message+'\nSupabase mein orders table aur INSERT policy configure honi chahiye.');}
  finally{btn.disabled=false;btn.textContent='Order place karein';renderCart();}
@@ -515,7 +588,7 @@ window.addEventListener('appinstalled',()=>{if(installBar)installBar.style.displ
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));
 }
-initCustomer();refreshAddresses();const defaultAddress=savedAddresses.findIndex(a=>a.selected);if(defaultAddress>=0){$('checkoutAddress').value=String(defaultAddress);if(!$('custAddress').value)$('custAddress').value=savedAddresses[defaultAddress].address;}applyLanguage(currentLanguage);loadSupabaseProducts();checkLogin(); // Mobile-number-only guest login; number is not verified
+initCustomer();cart=Object.fromEntries(Object.entries(cart).filter(([i,q])=>cfg.items[+i]&&Number(q)>0));saveCart();if(couponCode)applyCouponAfterCartChange();refreshAddresses();const defaultAddress=savedAddresses.findIndex(a=>a.selected);if(defaultAddress>=0){$('checkoutAddress').value=String(defaultAddress);if(!$('custAddress').value)$('custAddress').value=savedAddresses[defaultAddress].address;}applyLanguage(currentLanguage);loadSupabaseProducts();checkLogin(); // Mobile-number-only guest login; number is not verified
 })();
 </script>
 </body></html>
