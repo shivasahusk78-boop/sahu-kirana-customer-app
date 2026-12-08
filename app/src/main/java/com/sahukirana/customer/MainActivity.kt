@@ -142,7 +142,7 @@ class MainActivity : Activity() {
 
                 if (origin == null ||
                     !origin.startsWith(
-                        "https://fantastic-souffle-27b01e.netlify.app"
+                        "https://sahu-kirana-customer-app.netlify.app"
                     )
                 ) {
                     callback?.invoke(origin, false, false)
@@ -184,7 +184,7 @@ class MainActivity : Activity() {
                 runOnUiThread {
 
                     if (request.origin.host !=
-                        "fantastic-souffle-27b01e.netlify.app"
+                        "sahu-kirana-customer-app.netlify.app"
                     ) {
                         request.deny()
                         return@runOnUiThread
