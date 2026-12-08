@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16833b">
+<meta name="theme-color" content="#f7c843">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -76,6 +76,57 @@ body{background:#f4f7f4}
 .card{transition:transform .16s ease,box-shadow .16s ease;animation:cardIn .22s ease both}.card:active{box-shadow:0 5px 15px #16833b20}
 @keyframes cardIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:360px){.quickActions{gap:5px;padding-left:8px;padding-right:8px}.quickActions b{font-size:10px}.quickActions small{font-size:8px}.dealCard{flex-basis:132px}.listToolbar select{max-width:125px}}
+
+
+/* SAHU KIRANA — fast-commerce visual refresh */
+:root{--green:#087b3d;--dark:#075a30;--yellow:#f8ca45;--cream:#fffdf5;--muted:#737b76;--line:#e9ece8}
+html{scroll-behavior:smooth}body{background:#f6f7f5;color:#202722;padding-bottom:112px}
+.head{background:#f8ca45;color:#20251f;padding:calc(10px + env(safe-area-inset-top)) 14px 13px;box-shadow:0 2px 9px #00000012}
+.top{align-items:flex-start;min-height:54px}
+.delivery:before{content:'SAHU KIRANA';display:block;font-size:15px;line-height:1.15;font-weight:950;letter-spacing:.2px;color:#14251a;margin-bottom:4px}
+.delivery small{font-size:10px;letter-spacing:.8px;color:#344137;opacity:1;font-weight:750}
+.delivery strong{font-size:23px;color:#14251a;font-weight:950}
+.headtools{display:flex;align-items:center;gap:6px}
+#languageSelect{background:#fff8df!important;color:#263329;border:1px solid #e7d28a;border-radius:9px;padding:6px 7px;font-size:11px}
+#logoutBtn{display:none}
+.badge{background:#fff;color:#1d2b21;border:1px solid #e7d28a;border-radius:9px;padding:8px 10px;font-size:11px;max-width:150px;box-shadow:0 2px 5px #7c5c0015}
+.locationRow{margin:5px 0 10px;gap:7px}
+.area{color:#253329!important;font-weight:750;font-size:12px;line-height:1.35}
+.headIcon{background:#fff;color:#087b3d;border:1px solid #ead68f;width:35px;height:35px}
+#profileOpen2{display:none}
+.search{border-radius:12px;background:#fff;color:#1e2821;padding:14px 15px;border:1px solid #e9e7dc;box-shadow:0 3px 10px #6b570015;font-size:14px}
+.search::placeholder{color:#7d8580}
+.promo{margin:11px 12px 7px;border-radius:16px;padding:17px 16px;background:linear-gradient(115deg,#087b3d 0%,#075d30 100%);color:#fff;min-height:105px;box-shadow:0 5px 14px #087b3d20}
+.promo strong{font-size:18px;font-weight:900;color:#fff}.promo span{color:#e5f4e9;font-size:12px}.promoIcon{width:60px;height:60px;border-radius:17px;background:#f8ca45;color:#173321;display:grid;place-items:center;font-size:34px;flex-shrink:0}
+.quickActions{gap:8px;padding:9px 12px 8px;background:#fff}
+.quickActions button{background:#fff;border:1px solid #e9ece8;border-radius:13px;min-height:88px;padding:11px 3px;box-shadow:0 2px 6px #00000008;color:#203d2b}
+.quickActions span{font-size:25px}.quickActions b{font-size:11px;font-weight:850}.quickActions small{font-size:9px;color:#818983}
+.dealSection{background:#fff;margin-top:7px;padding:13px 12px 7px}
+.dealHeading b{font-size:17px;font-weight:950}.dealHeading small{font-size:11px}
+.dealHeading button{background:#fff1b9;color:#604900;border:1px solid #f0df9f;padding:8px 11px}
+.dealCard{flex-basis:148px;background:#fff;border:1px solid #e9ece8;border-radius:14px;box-shadow:0 2px 7px #00000008;padding:8px}
+.dealCard .dealEmoji{height:75px;background:#f5f7f2;font-size:37px}
+.dealCard button{background:#087b3d;border-radius:9px;padding:8px;font-size:11px}
+.cats{top:0;background:#fff;padding:10px 12px;border-top:1px solid #f0f1ee;border-bottom:1px solid #ecefeb;gap:8px}
+.cats button{background:#f7f8f6;border:1px solid #e8ece8;color:#38443b;border-radius:20px;padding:9px 14px;font-size:11px}
+.cats button.active{background:#087b3d;color:#fff;border-color:#087b3d}
+.wrap{padding:13px 12px}
+.listToolbar{margin:4px 2px 11px}.sectiontitle{font-size:18px;font-weight:950;color:#202a23}
+.listToolbar select{font-size:11px;border-radius:9px;padding:8px;background:#fff}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#fff;border:1px solid #e9ece8;border-radius:14px;padding:9px;box-shadow:0 2px 8px #00000008}
+.tile{height:132px;border-radius:11px;background:#f5f7f3!important}
+.pname{font-size:13px;font-weight:850;color:#252d27;min-height:32px}.unit{font-size:11px;color:#777f79}.price{font-size:16px;color:#202a23;font-weight:950}
+.add{background:#fff!important;border:1px solid #087b3d!important;color:#087b3d;border-radius:9px;font-weight:950;padding:7px 14px}
+.qty{background:#087b3d;color:#fff;border-radius:9px}.qty button{background:#fff;color:#087b3d}
+.wishHeart{border:1px solid #edf0eb;color:#087b3d}
+.cartbar{background:#087b3d;left:12px;right:12px;bottom:66px;border-radius:13px;padding:10px 13px;box-shadow:0 5px 18px #0003}
+.cartbar button{background:#f8ca45;color:#20251f;border-radius:9px;font-weight:950}
+.bottomnav{background:#fff;border-top:1px solid #e8ece8;box-shadow:0 -2px 10px #00000008;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.bottomnav button{font-size:10px;color:#6c756e}.bottomnav b{font-size:21px}.bottomnav .selected{color:#087b3d}
+.sheet{border-radius:20px 20px 0 0}.send{background:#087b3d}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{height:150px}.head,.promo,.quickActions,.dealSection,.cats,.wrap{max-width:900px;margin-left:auto;margin-right:auto}}
+@media(max-width:360px){.delivery:before{font-size:13px}.badge{max-width:120px}.tile{height:116px}}
 
 </style>
 <script type="application/json" id="cfg">
