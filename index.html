@@ -251,11 +251,94 @@ $('wishlist').onclick=()=>{$('profilePage').classList.remove('show');renderWishl
 $('needHelp').onclick=()=>{const n=String(cfg.whatsapp||'').replace(/\D/g,'');if(n.length>=10)window.open('https://wa.me/91'+n+'?text='+encodeURIComponent('Namaste SAHU KIRANA, mujhe order ke baare mein madad chahiye.'),'_blank');else alert('Store WhatsApp number set nahi hai.')};
 function openProfile(){const name=$('custName').value.trim()||'Customer';$('profileName').textContent=name;$('profilePhone').textContent=$('custPhone').value;$('profilePage').classList.add('show')}
 $('profileOpen').onclick=openProfile;$('profileOpen2').onclick=openProfile;$('navProfile').onclick=openProfile;$('closeProfile').onclick=()=>$('profilePage').classList.remove('show');$('profileLogout').onclick=()=>$('logoutBtn').click();$('editProfile').onclick=()=>{ $('profilePage').classList.remove('show');$('cartModal').classList.add('show');$('custName').focus()};$('addressBook').onclick=()=>{ $('profilePage').classList.remove('show');openAddresses()};let ordersPoll=null;
-const orderSteps=[['available','Order placed','✓','Order received'],['confirmed','Order confirmed','✓','Store confirmed your order'],['accepted','Order accepted','✓','Your order is accepted'],['packing','Packing started','▣','Your items are being packed'],['packed','Packing completed','▣','Your order is packed'],['rider_assigned','Rider assigned','🛵','Delivery partner assigned'],['out_for_delivery','Out for delivery','🛵','Almost there!'],['delivered','Delivered','✓','Enjoy your order!']];
-function statusLabel(st){let x=orderSteps.find(a=>a[0]===String(st||'').toLowerCase());return x?x[1]:String(st||'Order received').replace(/_/g,' ')}
-function orderStatusIndex(st){let x=orderSteps.findIndex(a=>a[0]===String(st||'available').toLowerCase());return x<0?0:x}
-function orderEmoji(name){let n=String(name||'').toLowerCase();if(/milk|doodh/.test(n))return '🥛';if(/bread|bun/.test(n))return '🍞';if(/banana|kela/.test(n))return '🍌';if(/tomato|tamatar/.test(n))return '🍅';if(/potato|aloo/.test(n))return '🥔';if(/onion|pyaz/.test(n))return '🧅';if(/rice|chawal/.test(n))return '🍚';if(/oil|tel/.test(n))return '🫗';if(/chips|lays|snack/.test(n))return '🍟';if(/salt|namak/.test(n))return '🧂';return '🛍️'}
-function renderOrderCards(rows){let box=$('ordersList');window._sahuOrderRows=rows||[];if(!rows.length){box.innerHTML='<div class="empty">Abhi koi order nahi mila.</div>';return;}const filtered=window._sahuOrderFilter||'all';let visible=rows.filter(o=>{let st=String(o.status||'available').toLowerCase();if(filtered==='delivered')return st==='delivered';if(filtered==='cancelled')return st.includes('cancel');if(filtered==='progress')return st!=='delivered'&&!st.includes('cancel');return true});if(!visible.length){box.innerHTML='<div class="empty">Is category mein abhi koi order nahi hai.</div>';return;}box.innerHTML=visible.map(o=>{let st=String(o.status||'available').toLowerCase(),idx=orderStatusIndex(st),address=o.delivery_address||'Address not available';let items=Array.isArray(o.items)?o.items:[];let itemCount=items.reduce((n,i)=>n+Number(i.quantity||1),0);let itemHtml=items.slice(0,8).map(i=>`<div class="orderItemChip"><span class="orderItemEmoji">${orderEmoji(i.product_name||i.name)}</span><span class="orderItemName">${esc(i.product_name||i.name||'Item')}</span><b>×${Number(i.quantity||1)}</b></div>`).join('');let date=o.created_at?new Date(o.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';let map=o.rider_location||o.rider_location_url||address;let mapUrl=map?(String(map).startsWith('http')?String(map):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(map)):'';let cancelled=st.includes('cancel');let progressTitle=cancelled?'Order cancelled':st==='delivered'?'Your order has been delivered':idx>=5?'Your order is on the way':idx>=3?'Your order is being packed':'Your order is being processed';let progressSub=cancelled?'Please contact the store if you need help':st==='delivered'?'Thank you for shopping with Sahu Kirana':idx>=5?'We will update you when it reaches you':'We’ll notify you once it is out for delivery';let steps=[['available','Order Placed','✓','Order received'],['accepted','Order Accepted','✓','Store accepted your order'],['packing','Packing Started','▣','Your items are being packed'],['out_for_delivery','Out for Delivery','🛵','Almost there!'],['delivered','Delivered','✓','Enjoy your order!']];let compactIdx=idx<=0?0:idx<=2?1:idx<=4?2:idx<=6?3:4;return `<article class="orderCard ${cancelled?'orderCancelled':''}"><div class="orderTop"><b>Order #${esc(o.id??'—')}</b><span class="orderStatus">${cancelled?'Cancelled':idx===7?'Delivered':idx>=5?'On the way':idx>=3?'In Progress':'Order placed'}</span></div><div class="orderDate">${esc(date)}</div><div class="orderMerchant"><div class="orderShopMark">SAHU<br>KIRANA</div><div><div class="orderMerchantName">Sahu Kirana</div><div class="orderMerchantAddress">${esc(address)}</div></div><div class="orderBill"><strong>₹${Number(o.total_amount||0).toFixed(2)}</strong><small>View Bill　›</small></div></div><div class="orderProgressBanner"><div class="orderProgressIcon">${cancelled?'⚠️':idx>=5?'🛵':idx>=3?'📦':'🛒'}</div><div><b>${progressTitle}</b><small>${progressSub}</small></div></div>${cancelled?'<div class="orderDate">This order was cancelled.</div>':`<div class="orderTrack">${steps.map((x,i)=>{let done=i<compactIdx||(i===compactIdx&&idx>=7),current=i===compactIdx&&idx<7;let reached=idx===0?0:idx<=2?1:idx<=4?2:idx<=6?3:4;done=i<reached;current=i===reached&&idx<7;return `<div class="trackRow ${done?'done':''} ${current?'current':''} ${!done&&!current?'pending':''}"><div class="trackRail"><span class="trackDot">${done?'✓':x[2]}</span></div><div class="trackText"><b>${x[1]}</b><small>${current?x[3]:done?'Completed':x[3]}</small></div>${current?'<span class="trackPill">In Progress</span>':done?'<span class="trackPill">Done</span>':'<span class="trackPill pending">Pending</span>'}</div>`}).join('')}</div>`}<div class="orderItemsHead"><b>Items (${itemCount||items.length||'—'})</b><span>${items.length?'See all　›':''}</span></div>${items.length?`<div class="orderItemList">${itemHtml}</div>`:`<div class="orderItems">${esc(Array.isArray(o.items)?'':String(o.items||'Items details unavailable'))}</div>`}<div class="orderTotals"><div><small>Total Amount</small><strong>₹${Number(o.total_amount||0).toFixed(2)}</strong></div><div><small>Payment Mode</small><strong>${esc(o.payment_method||o.payment_status||'Payment pending')}</strong></div></div><div class="orderActions">${mapUrl?`<a target="_blank" rel="noopener" href="${esc(mapUrl)}">📍 Open Map</a>`:''}<button onclick="window.open('https://wa.me/91'+String(cfg.whatsapp||'').replace(/\D/g,'')+'?text='+encodeURIComponent('Namaste SAHU KIRANA, Order #${esc(o.id??'')} ke baare mein madad chahiye.'),'_blank')">☏ Need Help</button></div></article>`}).join('')}
+const orderSteps=[
+ ['available','Order placed','✓','Order received'],
+ ['confirmed','Order confirmed','✓','Store confirmed your order'],
+ ['accepted','Order accepted','✓','Your order is accepted'],
+ ['packing','Packing started','▣','Your items are being packed'],
+ ['packed','Packing completed','▣','Your order is packed'],
+ ['rider_assigned','Rider assigned','🛵','Delivery partner assigned'],
+ ['picked_up','Picked up','🛵','Your order is on the way'],
+ ['out_for_delivery','Out for delivery','🛵','Almost there!'],
+ ['delivered','Delivered','✓','Enjoy your order!']
+];
+function normalizedOrderStatus(st){
+ let s=String(st||'available').toLowerCase().trim();
+ if(['ready','available'].includes(s))return 'available';
+ if(['picked-up','picked up','out_for_delivery','out-for-delivery'].includes(s))return s.includes('out')?'out_for_delivery':'picked_up';
+ if(['completed','complete'].includes(s))return 'delivered';
+ return s;
+}
+function statusLabel(st){
+ let s=normalizedOrderStatus(st),x=orderSteps.find(a=>a[0]===s);
+ return x?x[1]:String(st||'Order received').replace(/_/g,' ');
+}
+function orderStatusIndex(st){
+ let s=normalizedOrderStatus(st);
+ if(s==='out_for_delivery')return 7;
+ return Math.max(0,orderSteps.findIndex(a=>a[0]===s));
+}
+function orderEmoji(name){
+ let n=String(name||'').toLowerCase();
+ if(/milk|doodh/.test(n))return '🥛';
+ if(/bread|bun/.test(n))return '🍞';
+ if(/banana|kela/.test(n))return '🍌';
+ if(/tomato|tamatar/.test(n))return '🍅';
+ if(/potato|aloo/.test(n))return '🥔';
+ if(/onion|pyaz/.test(n))return '🧅';
+ if(/rice|chawal/.test(n))return '🍚';
+ if(/oil|tel/.test(n))return '🫗';
+ if(/chips|lays|snack/.test(n))return '🍟';
+ if(/salt|namak/.test(n))return '🧂';
+ return '🛍️';
+}
+function renderOrderCards(rows){
+ let box=$('ordersList');
+ window._sahuOrderRows=rows||[];
+ if(!rows.length){box.innerHTML='<div class="empty">Abhi koi order nahi mila.</div>';return;}
+ const filtered=window._sahuOrderFilter||'all';
+ let visible=rows.filter(o=>{
+  let st=normalizedOrderStatus(o.status);
+  if(filtered==='delivered')return st==='delivered';
+  if(filtered==='cancelled')return st.includes('cancel');
+  if(filtered==='progress')return st!=='delivered'&&!st.includes('cancel');
+  return true;
+ });
+ if(!visible.length){box.innerHTML='<div class="empty">Is category mein abhi koi order nahi hai.</div>';return;}
+ box.innerHTML=visible.map(o=>{
+  let st=normalizedOrderStatus(o.status),idx=orderStatusIndex(st);
+  let address=o.delivery_address||'Address not available';
+  let items=Array.isArray(o.items)?o.items:[];
+  let itemCount=items.reduce((n,i)=>n+Number(i.quantity||1),0);
+  let itemHtml=items.slice(0,8).map(i=>`<div class="orderItemChip"><span class="orderItemEmoji">${orderEmoji(i.product_name||i.name)}</span><span class="orderItemName">${esc(i.product_name||i.name||'Item')}</span><b>×${Number(i.quantity||1)}</b></div>`).join('');
+  let date=o.created_at?new Date(o.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  let map=o.rider_location||o.rider_location_url||o.customer_location||address;
+  let mapUrl=map?(String(map).startsWith('http')?String(map):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(map)):'';
+  let cancelled=st.includes('cancel');
+  let delivered=st==='delivered';
+  let progressTitle=cancelled?'Order cancelled':delivered?'Your order has been delivered':idx>=6?'Your order is on the way':idx>=3?'Your order is being packed':'Your order is being processed';
+  let progressSub=cancelled?'Please contact the store if you need help':delivered?'Thank you for shopping with Sahu Kirana':idx>=6?'Your delivery partner is bringing your order':'We’ll notify you as your order progresses';
+  let otp=String(o.delivery_otp||'').trim();
+  let showOtp=!cancelled&&!delivered&&['picked_up','out_for_delivery'].includes(st)&&/^\d{4,6}$/.test(otp);
+  let trackHtml=orderSteps.map((x,i)=>{
+   let done=i<idx,current=i===idx&&!delivered;
+   return `<div class="trackRow ${done?'done':''} ${current?'current':''} ${!done&&!current?'pending':''}"><div class="trackRail"><span class="trackDot">${done?'✓':x[2]}</span></div><div class="trackText"><b>${x[1]}</b><small>${current?x[3]:done?'Completed':x[3]}</small></div>${current?'<span class="trackPill">In Progress</span>':done?'<span class="trackPill">Done</span>':'<span class="trackPill pending">Pending</span>'}</div>`;
+  }).join('');
+  let statusText=cancelled?'Cancelled':delivered?'Delivered':idx>=6?'On the way':idx>=3?'In Progress':'Order placed';
+  return `<article class="orderCard ${cancelled?'orderCancelled':''}">
+   <div class="orderTop"><b>Order #${esc(o.id??'—')}</b><span class="orderStatus">${statusText}</span></div>
+   <div class="orderDate">${esc(date)}</div>
+   <div class="orderMerchant"><div class="orderShopMark">SAHU<br>KIRANA</div><div><div class="orderMerchantName">Sahu Kirana</div><div class="orderMerchantAddress">${esc(address)}</div></div><div class="orderBill"><strong>₹${Number(o.total_amount||0).toFixed(2)}</strong><small>View Bill　›</small></div></div>
+   <div class="orderProgressBanner"><div class="orderProgressIcon">${cancelled?'⚠️':delivered?'✓':idx>=6?'🛵':idx>=3?'📦':'🛒'}</div><div><b>${progressTitle}</b><small>${progressSub}</small></div></div>
+   ${cancelled?'<div class="orderDate">This order was cancelled.</div>':`<div class="orderTrack">${trackHtml}</div>`}
+   ${showOtp?`<div class="customerDeliveryOtp" style="margin:14px 0;padding:14px;border:1px dashed #16833b;border-radius:12px;background:#eff9f0;text-align:center"><small style="display:block;color:#45634b;font-weight:700">YOUR DELIVERY OTP</small><strong style="display:block;font-size:30px;letter-spacing:7px;color:#087b39;margin:5px 0">${esc(otp)}</strong><small style="color:#526455">Ye OTP delivery receive karte waqt Rider ko batayein. Kisi aur ke saath share na karein.</small></div>`:''}
+   <div class="orderItemsHead"><b>Items (${itemCount||items.length||'—'})</b><span>${items.length?'Order details':''}</span></div>
+   ${items.length?`<div class="orderItemList">${itemHtml}</div>`:`<div class="orderItems">${esc(String(o.items||'Items details unavailable'))}</div>`}
+   <div class="orderTotals"><div><small>Total Amount</small><strong>₹${Number(o.total_amount||0).toFixed(2)}</strong></div><div><small>Payment Mode</small><strong>${esc(o.payment_method||o.payment_status||'Payment pending')}</strong></div></div>
+   <div class="orderActions">${mapUrl?`<a target="_blank" rel="noopener" href="${esc(mapUrl)}">📍 Open Map</a>`:''}<button onclick="window.open('https://wa.me/91'+String(cfg.whatsapp||'').replace(/\\D/g,'')+'?text='+encodeURIComponent('Namaste SAHU KIRANA, Order #${esc(o.id??'')} ke baare mein madad chahiye.'),'_blank')">☏ Need Help</button></div>
+  </article>`;
+ }).join('');
+}
 document.querySelectorAll('[data-order-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');window._sahuOrderFilter=b.dataset.orderFilter;renderOrderCards(window._sahuOrderRows||[])}));
 function getCustomerAccessToken(phone){const key='sahuCustomerAccessToken:'+phone;let token=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/i.test(token||'')){if(!window.crypto||!crypto.getRandomValues)throw new Error('Secure token generate nahi ho pa raha. App ko HTTPS par kholein.');const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);token=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,token);}return token;}
 async function loadMyOrders(){let phone=$('custPhone').value.replace(/\D/g,'');if(!/^\d{10}$/.test(phone)){$('ordersList').innerHTML='<div class="empty">Pehle mobile number se login karein.</div>';return;} $('ordersList').innerHTML='<div class="empty">Orders load ho rahe hain…</div>';try{const token=getCustomerAccessToken(phone);let {data,error}=await supa.rpc('customer_order_history',{p_phone:phone,p_access_token:token});if(error)throw error;renderOrderCards(data||[])}catch(e){console.error(e);$('ordersList').innerHTML='<div class="empty">Order history load nahi hui.<br>'+esc(e.message)+'<br><br>Token-based order history RPC aur Supabase permissions check karein.</div>'}}
